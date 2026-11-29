@@ -1,12 +1,13 @@
 <?php
 
 
+
 $nim = "2622500008";
 $namaMahasiswa = "Amelariyanti";
 $programStudi = "SI";
 $tahunAkademik = "2026/2027";
-$semester = 2;
-$ipk = 3.75;
+$semester = 1;
+$ipk = 4.00;
 $statusAktif = true;
 $catatanTambahan = null;
 
