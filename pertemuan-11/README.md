@@ -94,7 +94,8 @@ jadi di database, minat itu cuman cuma jadi 1 kolom saja, isinya teks gabungan
 - sudah menambahkan `mysqli_report(MYSQLI_REPORT_OFF);` setelah deklarasi  parameter di `koneksi.php`
 - Fungsinya menonaktifkan pelaporan kesalahan otomatis MySQLi agar kegagalan bisa diperiksa manual dengan `if`
 
-
+## D.4. pengujian koneksi berhasil, 
+fungsi mysqli_report(MYSQLI_REPORT_OFF) dan  mysqli_connect() sudah diketik dengan benar, halaman koneksi.php tampil blank tanpa pesan  "koneksi ke basis data gagal".
 
 ## E. Pemeriksaan Kesiapan Basis Data P11
 -   Database: `db_pwd_2622500008` - data kontak dapat ditampilkan melalui tab browse,  tidak perlu diimport ulang
