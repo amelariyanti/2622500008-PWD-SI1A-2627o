@@ -101,10 +101,23 @@ fungsi mysqli_report(MYSQLI_REPORT_OFF) dan  mysqli_connect() sudah diketik deng
 - file uji sementara: uji_koneksi.php
 - perintah: php -l koneksi.php
 - Hasil: No syntax errors detected in koneksi.php
-- URL: http://localhost/2622500008-PWD-SI1A-2627o/pertemuan-11/uji_koneksi.php
+- URL: http://localhost/2622500008-PWD-SI1A-2627o/pertemuan-11/uji_koneksi.php(database disalahin)
+ - kode pada file uji_koneksi.php   [<?php
+require_once 'koneksi.php';
+echo "Koneksi ke basis data berhasil!";]
+- Hasil: Koneksi ke basis data berhasil, terhubung ke db_pwd_2622500008.
+- URL: http://localhost/2622500008-PWD-SI1A-2627o/pertemuan-11/koneksi.php (database kembali normal)
+- kesimpulan: pengujian koneksi berhasil, file uji_koneksi.php pada web sudah saya hapus tapi pada file pertemuan 11 enggk saya hapus (ini hanya untuk jadi bukti bahwa saya ada mencoba melakukan uji koneksi).
+
+## D.6. pengujian penanganan kegagalan koneksi 
+- pengujian: ubah sementara `$database` menjadi `"db_tidak_tersedia"` di `koneksi.php`.
+- URL: http://localhost/2622500008-PWD-SI1A-2627o/pertemuan-11/koneksi.php
+- Hasil: muncul Warning: mysqli_connect(): (HY000/1049): Unknown database 'db_tidak_tersedia' in C:\LARAGON\WWW\2622500008-PWD-SI1A-2627o\pertemuan-11\koneksi.php on line 11
+Koneksi ke basis data gagal.
+- pemulihan: `$database` dikembalikan ke `"db_pwd_2622500008"`, akses ulang `koneksi.php` tidak menampilkan pesan gagal - koneksi pulih.
 ## E. Pemeriksaan Kesiapan Basis Data P11
 -   Database: `db_pwd_2622500008` - data kontak dapat ditampilkan melalui tab browse,  tidak perlu diimport ulang
 -   Tabel: `tbl_kontak_2622500008` - sudah nampil
 - Atribut (9): `id,  nama,  email, semester, tanggal, jenis_pesan, minat, prodi, pesan`
 -  Hasil tab browse: data kontak dapat ditampilkan
-- kesimpulan siap untuk diintegrasi PHP dengan MySQL menggunakan MySQLi
+- kesimpulan: siap untuk diintegrasi PHP dengan MySQL menggunakan MySQLi
