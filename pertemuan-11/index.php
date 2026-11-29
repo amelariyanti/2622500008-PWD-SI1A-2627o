@@ -1,22 +1,37 @@
 <?php
-//session_start();
-require_once("fungsi.php");
-require_once("koneksi.php");
+#dimatikan pada P11
+#session_start();
 
-// ambil semua data dari tabel
-$sql = "SELECT * FROM tbl_kontak_2622500008";
-$hasil = mysql_query($koneksi, $sql);
+require_once ("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebut tersedia dan tidak di muat berulang kali.
+#P11
+require_once ("koneksi.php");
+
+//P11: Mengambil data kontak dari basis data menggunakan operasi READ.
+$sql = "SELECT * FROM tbl_kontak_2622500011";
+$hasil = mysqli_query($koneksi, $sql);
+
+//P11: memeriksa keberhasilan kueri SELECT.
 if (!$hasil) {
-    die("kueri SELECT gagal dijalankan.");
+    die("Kueri SELECT gagal dijalankan.");
 }
 
+// P11: mengambil hasil kueri sebagai larik asosiatif.
 $dataKontak = [];
-while ($baris = mysql_fetch_assoc($hasil)) {
+while ($baris = mysqli_fetch_assoc($hasil)) {
     $dataKontak[] = $baris;
 }
-if (isset($_POST['nama'])) {
-    $nama = $_POST['nama'];
 
+// P11: pengujian sementara hasil pengambilan data.
+/*echo "<pre>";
+var_dump($dataKontak);
+echo "</pre>";*/
+
+// P7: penggunaan POST 
+if (isset($_POST['nama'])) {
+    $nama = $_POST['nama'] ?? '';
+}
+
+// F.5: Normalisasi data masukan
 $nama = trim((string) ($_POST['nama'] ?? ''));
 $email = trim((string) ($_POST['email'] ?? ''));
 $semesterForm = trim((string) ($_POST['semester'] ?? ''));
@@ -29,6 +44,7 @@ $pesanKesalahan = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+//F.2: Memeriksa kelengkapan data
 
     if (trim($nama ?? '') === '') {
         $pesanKesalahan .= 'Nama lengkap wajib diisi. ';
@@ -92,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // P6: PHP dasar dan pemrograman sisi peladen
-
+// Bagian 1: Variabel dan konstanta
 $nim = "2622500008";
 $namaMahasiswa = "Amel Ariyanti";
 $programStudi = "SI";
@@ -101,7 +117,7 @@ $semester = 1;
 $ipk = 4.00;
 $statusAktif = true;
 $catatanTambahan = null;
-// Bagian 2:
+// Bagian 2: Operator
 $batasSemester = 8;
 $sisaSemester = $batasSemester - $semester;
 $semesterValid = $semester >= 1 && $semester <= $batasSemester;
@@ -109,6 +125,7 @@ $statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Perlu d
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
 const PROFIL_GITHUB = "2622500008-source";
 
+// Bagian 3: Percabangan if-elseif-else
 if ($semester < 3) {
     $keteranganSemester = "Semester awal";
 } elseif ($semester <= 6) {
@@ -117,7 +134,7 @@ if ($semester < 3) {
     $keteranganSemester = "Semester akhir";
 }
 $namaProdi = ($programStudi == "SI") ? "Sistem Informasi" : (($programStudi == "TI") ? "Teknik Informatika" : "Lainnya");
-
+// Bagian 4: Percabangan switch-case-default
 switch ($programStudi) {
     case "SI":
         $fokusProgramStudi = "Sistem Informasi dan proses bisnis";
@@ -129,7 +146,7 @@ switch ($programStudi) {
             $fokusProgramStudi = "Belum ditemukan";
 }
 
-
+// P7 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') { 
   $_SESSION['pesanKesalahan'] = $pesanKesalahan; 
  
@@ -157,7 +174,6 @@ $prodi = $_SESSION['prodi'] ?? '';
 $minat = $_SESSION['minat'] ?? [];
 $pesan = $_SESSION['pesan'] ?? [];
 ?> 
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -167,7 +183,7 @@ $pesan = $_SESSION['pesan'] ?? [];
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+    <!-- Struktur utama halaman P2 menggunakan elemen semantik HTML5 -->
     <header>
         <div class="header-top">
         <h1>Profil Mahasiswa</h1>
@@ -196,8 +212,8 @@ $pesan = $_SESSION['pesan'] ?? [];
             <p>Halo, saya Amel Ariyanti <strong><?php echo $namaMahasiswa; ?></strong>. Saya dengan mempelajari matakuliah 
             PWD <strong><?php print NAMA_MATA_KULIAH; ?></strong> pada tahun akademik <?php echo $tahunAkademik;
             ?>.</p>
-            
-        <img
+           
+           <img
           src="../foto.jpeg"
           alt="Foto Profil Amel Ariyanti"
           width="200" />
@@ -223,7 +239,7 @@ $pesan = $_SESSION['pesan'] ?? [];
                 <h3>Target Belajar</h3>
                 <ol>
                     <?php
-                
+                    // Perulangan for tanpa array; materi larik dibahas pada P9.
                     for ($i = 1; $i <= 5; $i++) {
                         echo "<li>Target belajar ke-" . $i .": ";
                         switch ($i) {
@@ -253,7 +269,7 @@ $pesan = $_SESSION['pesan'] ?? [];
                             $nomorSemester = 1;
                             while ($nomorSemester <=3) {
                                 echo "<li>Semester " . $nomorSemester . "</li>";
-                                $nomorSemester++; 
+                                $nomorSemester++; //operator penugasan
                             }
                             ?>
                         </ol>
@@ -269,7 +285,7 @@ $pesan = $_SESSION['pesan'] ?? [];
         <?php endif; ?> 
             <p>
                 Kunjungi 
-                <a 
+               <a 
                 target="_blank"
                  rel="noopener noreferrer"
                 href="https://github.com/amelariyanti/2622500008-PWD-SI1A-2627o">profil GitHub saya</a>.
@@ -375,13 +391,52 @@ $pesan = $_SESSION['pesan'] ?? [];
         <button type="submit">Kirim</button>
         <button type="reset">Batal</button>
         </form>
+        <?php if (!empty($nama)): ?>
+            <h3>Data yang Diterima Peladen</h3>
 
-        <article id="dataKontak">
-            <h3>Data Kontak</h3>
-            <?php if (count($dataKontak) > 0): ?>
-                <?php foreach ($dataKontak as $data) {  ?>
-                <p>ID: 
-                    
+            <p>Nama:
+                <?= htmlspecialchars($nama, ENT_QUOTES, 'UTF-8') ?>
+            </p>
+
+            <p>Email:
+                <?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>
+            </p>
+
+            <p>Semester:
+                <?= htmlspecialchars($semesterForm, ENT_QUOTES, 'UTF-8') ?>
+            </p>
+
+            <p>Tanggal kunjungan: 
+                <?= htmlspecialchars($tanggal, ENT_QUOTES, 'UTF-8') ?> 
+            </p> 
+ 
+            <p>Jenis pesan: 
+                <?= htmlspecialchars($jenisPesan, ENT_QUOTES, 'UTF-8') ?> 
+            </p> 
+ 
+            <p>Program studi: 
+                <?= htmlspecialchars($prodi, ENT_QUOTES, 'UTF-8') ?> 
+            </p>
+
+            <p>Minat:</p> 
+ 
+            <?php if (is_array($minat) && count($minat) > 0): ?> 
+                <ul> 
+                    <?php foreach ($minat as $topik): ?> 
+                        <li> 
+                            <?= htmlspecialchars((string) $topik, ENT_QUOTES, 'UTF-8') ?> 
+                        </li> 
+                    <?php endforeach; ?> 
+                </ul> 
+            <?php else: ?> 
+                <p>Tidak ada minat yang dipilih.</p> 
+            <?php endif; ?>
+
+             <p>Pesan:</p>
+             
+             <p><?= nl2br(htmlspecialchars($pesan, ENT_QUOTES, 'UTF-8')) ?></p> 
+        <?php endif; ?> 
+
      </section>
     </main>
     <footer>
