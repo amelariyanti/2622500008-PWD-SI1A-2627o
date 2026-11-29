@@ -97,6 +97,11 @@ jadi di database, minat itu cuman cuma jadi 1 kolom saja, isinya teks gabungan
 ## D.4. pengujian koneksi berhasil, 
 fungsi mysqli_report(MYSQLI_REPORT_OFF) dan  mysqli_connect() sudah diketik dengan benar, halaman koneksi.php tampil blank tanpa pesan  "koneksi ke basis data gagal".
 
+## D.5. pengujian koneksi PHP ke MySQL (pertemuan 11)
+- file uji sementara: uji_koneksi.php
+- perintah: php -l koneksi.php
+- Hasil: No syntax errors detected in koneksi.php
+- URL: http://localhost/2622500008-PWD-SI1A-2627o/pertemuan-11/uji_koneksi.php
 ## E. Pemeriksaan Kesiapan Basis Data P11
 -   Database: `db_pwd_2622500008` - data kontak dapat ditampilkan melalui tab browse,  tidak perlu diimport ulang
 -   Tabel: `tbl_kontak_2622500008` - sudah nampil
