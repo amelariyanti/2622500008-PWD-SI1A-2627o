@@ -178,3 +178,13 @@ jika koneksi gagal, ditampilkan pesan "koneksi ke basis data gagal"
 - $Hasil menampung hasil kueri SELECT.
 - Hasil pengujian: halaman tampil tanpa error.
 
+### F.4 memeriksa dan menguji keberhasilan kueri SELECT
+- ditambahkan di `index.php` setelah `mysqli_query()`: php
+if (!$hasil) {
+    die("Kueri SELECT gagal dijalankan.");
+}
+- uji kegagalan: kode  `if (!$hasil) {
+    die("Kueri SELECT gagal dijalankan."); }` saat saya hapus sengaja pada file index.php (pesan jdi tidak nampil dan gagal dijalankan) menghapus if justru membuat error tidak ketahuan.
+    
+- uji berhasil: dengan nama tabel benar tbl_kontak_2622500008, halaman tampil tanpa pesan gagal.
+- setelah pengujian, kode dikembalikan ke bentuk sesuai modul
