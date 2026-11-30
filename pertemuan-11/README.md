@@ -155,10 +155,10 @@ jika koneksi gagal, ditampilkan pesan "koneksi ke basis data gagal"
 - require_once("koneksi.php")
 
 ### E.3 memeriksa ketersediaan koneksi pada halaman pertama
-- `index.php` memuat `koneksi.php` dengan `require_once("koneksi.php");` sebelum kode yg memakai `$koneksi`.
-- pengecekan koneksi gagal tidak ditulis ulang di `index.php`, karena sudah ada di `koneksi.php` lewat `die()`.
+- `index.php` memuat `koneksi.php` dengan `require_once("koneksi.php");` sebelum kode yg memakai  `$koneksi`.
+- pengecekan koneksi gagal tidak ditulis ulang di `index.php`, karena sudah ada di `koneksi.php`   lewat `die()`.
 - Hasil pemeriksaan: alur sudah benar, `$koneksi` tersedia untuk query.
-
+  
 ### E.4 menguji integrasi PHP dengan MySQL
 - parameter koneksi di `koneksi.php` diperiksa terlebih dahulu sebelum saya uji.
 - Nama basis data yang digunakan: `db_pwd_2622500008` - sudah benar sesuai NIM.
@@ -166,4 +166,15 @@ jika koneksi gagal, ditampilkan pesan "koneksi ke basis data gagal"
 
 ### E.5 mendokumentasi hasil dan perkembangan tahap integrasi
 - index.php memuat koneksi.php sebelum pakai $koneksi, halaman tampil tanpa gagal.
-### F.1
+
+### F.1 memahami SELECT_FROM tbl_kontak_nim
+
+### F.2 - kueri SELECT - $sql = "SELECT * FROM tbl_kontak_2622500008"; pada file index.php setelah koneksi.php,  nama tabel sudah di cek di phpMyAdmin dan sudah tersedia.
+
+### F.3 menjalankan kueri menggunakan mysql_query() 
+- ditambahkan pada file index.php tepat setelah $sql: 
+  $hasil = mysqli_query($koneksi, $sql);
+- $koneksi berasal dari koneksi.php, $sql berisi SELECT * FROM tbl_kontak_2622500008 
+- $Hasil menampung hasil kueri SELECT.
+- Hasil pengujian: halaman tampil tanpa error.
+
