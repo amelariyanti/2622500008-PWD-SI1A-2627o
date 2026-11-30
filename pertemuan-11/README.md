@@ -158,3 +158,12 @@ jika koneksi gagal, ditampilkan pesan "koneksi ke basis data gagal"
 - `index.php` memuat `koneksi.php` dengan `require_once("koneksi.php");` sebelum kode yg memakai `$koneksi`.
 - pengecekan koneksi gagal tidak ditulis ulang di `index.php`, karena sudah ada di `koneksi.php` lewat `die()`.
 - Hasil pemeriksaan: alur sudah benar, `$koneksi` tersedia untuk query.
+
+### E.4 menguji integrasi PHP dengan MySQL
+- parameter koneksi di `koneksi.php` diperiksa terlebih dahulu sebelum saya uji.
+- Nama basis data yang digunakan: `db_pwd_2622500008` - sudah benar sesuai NIM.
+- Laragon Apache dan MySQL sudah berjalan saat saya melakukan pengujian.
+
+### E.5 mendokumentasi hasil dan perkembangan tahap integrasi
+- index.php memuat koneksi.php sebelum pakai $koneksi, halaman tampil tanpa gagal.
+### F.1
