@@ -142,3 +142,19 @@ jika koneksi gagal, ditampilkan pesan "koneksi ke basis data gagal"
 - perintah `sesion_start();` dimatikan pada p11 sesuai instruksi dlm modul.
 - pengujian: halaman `index.php` berhasil dibuka tanpa error dan data dari tabel `tbl_kontak_2622500008` berhasil ditampilkan menggunakan `mysqli_query(koneksi, $sql)`.
 - maksudnya integrasi koneksi ke halaman utama berhasil.
+
+### E.1 memuat `koneksi.php` dengan require_once() `
+- file diperiksa: `pertemuan-11/index.php` dan `pertemuan-11/koneksi.php`
+- `koneksi.php` sudah ada di direktori yang sama dengan`index.php`.
+- penulisan sudah benar, tidak ada duplikasi pemuatan.
+
+### E.2 integrasi koneksi pada `index.php`
+- Bagian awal index.php sudah memuat:
+- php
+- require_once("fungsi.php")
+- require_once("koneksi.php")
+
+### E.3 memeriksa ketersediaan koneksi pada halaman pertama
+- `index.php` memuat `koneksi.php` dengan `require_once("koneksi.php");` sebelum kode yg memakai `$koneksi`.
+- pengecekan koneksi gagal tidak ditulis ulang di `index.php`, karena sudah ada di `koneksi.php` lewat `die()`.
+- Hasil pemeriksaan: alur sudah benar, `$koneksi` tersedia untuk query.
