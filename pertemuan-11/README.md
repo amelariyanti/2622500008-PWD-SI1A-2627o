@@ -115,9 +115,30 @@ echo "Koneksi ke basis data berhasil!";]
 - Hasil: muncul Warning: mysqli_connect(): (HY000/1049): Unknown database 'db_tidak_tersedia' in C:\LARAGON\WWW\2622500008-PWD-SI1A-2627o\pertemuan-11\koneksi.php on line 11
 Koneksi ke basis data gagal.
 - pemulihan: `$database` dikembalikan ke `"db_pwd_2622500008"`, akses ulang `koneksi.php` tidak menampilkan pesan gagal - koneksi pulih.
-## E. Pemeriksaan Kesiapan Basis Data P11
--   Database: `db_pwd_2622500008` - data kontak dapat ditampilkan melalui tab browse,  tidak perlu diimport ulang
--   Tabel: `tbl_kontak_2622500008` - sudah nampil
-- Atribut (9): `id,  nama,  email, semester, tanggal, jenis_pesan, minat, prodi, pesan`
--  Hasil tab browse: data kontak dapat ditampilkan
-- kesimpulan: siap untuk diintegrasi PHP dengan MySQL menggunakan MySQLi
+
+                ## D.7. mendokumentasi hasil dan perkembangan tahap koneksi
+## pertemuan 11 - koneksi PHP ke MySQL
+# 1. cara membuat berkas koneksi
+- berkas koneksi dibuat dengan nama `koneksi.php` menggunakan ekstensi MySQLi prosedural.
+- fungsi yang digunakan adalah `mysqli_connect()` untuk menghubungkan PHP ke database MySQL.
+
+# 2. parameter yang digunakan 
+- Host: localhost
+- username: root
+- password: (kososng)
+- database: db_pwd_2622500008
+
+# 3. implementasi MySQLi
+koneksi dibuat di `koneksi.php` dan digunakan untuk pengujian koneksi ke basisdata.
+jika koneksi gagal, ditampilkan pesan "koneksi ke basis data gagal"
+
+# 4. Hasil pengujian 
+- pengujian keberhasilan: saat parameter database diisi dengan benar (db_pwd_2622500008), halaman tidak menampilkan pesan error. halaman tampil kosong yang menandakan koneksi berhasil.
+- pengujian kegagalan: saat nama database diubah menjadi salah, muncul pesan "koneksi ke basis data gagal". setelah parameter dikembalikan ke nilai yg benar, koneksi kembali berhasil dan pesan error tidak muncul lagi.
+
+## E. mengintegrasikan koneksi ke halaman utama
+- berkas `koneksi.php` sudah tersedia di direktori yg sama dengan `index.php`.
+- `index.php` memuat koneksi dengan perintah `require_once("koneksi.php");` setelah `require_once("fungsi.php");`.
+- perintah `sesion_start();` dimatikan pada p11 sesuai instruksi dlm modul.
+- pengujian: halaman `index.php` berhasil dibuka tanpa error dan data dari tabel `tbl_kontak_2622500008` berhasil ditampilkan menggunakan `mysqli_query(koneksi, $sql)`.
+- maksudnya integrasi koneksi ke halaman utama berhasil.

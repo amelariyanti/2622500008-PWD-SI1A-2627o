@@ -7,7 +7,7 @@ require_once ("fungsi.php"); #Penggunaan require_once() memastikan berkas terseb
 require_once ("koneksi.php");
 
 //P11: Mengambil data kontak dari basis data menggunakan operasi READ.
-$sql = "SELECT * FROM tbl_kontak_2622500011";
+$sql = "SELECT * FROM tbl_kontak_2622500008";
 $hasil = mysqli_query($koneksi, $sql);
 
 //P11: memeriksa keberhasilan kueri SELECT.
@@ -50,8 +50,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pesanKesalahan .= 'Nama lengkap wajib diisi. ';
     }
     if (trim($email) === '') {
-        $pesanKesalahan .= 'Email wajib diisi. ';
+            $pesanKesalahan .= 'Email wajib diisi. ';
     }
+
+    // diluar if email, sejajar:
     if (trim($semesterForm) === '') {
         $pesanKesalahan .= 'Semester wajib diisi. ';
     }
@@ -84,8 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
     if (trim($email) !=='') {
-        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-            $pesanKesalahan .= 'Format email tidak valid. ';
+            $pesanKesalahan .= 'Email wajib diisi. ';
         }
     if (!in_array($jenisPesan, ['pertanyaan', 'saran'], true)) {
         $pesanKesalahan .= 'Jenis pesan tidak valid. ';
@@ -105,7 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
     }
-}
+
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
@@ -159,6 +160,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $_SESSION['minat'] = $minat; 
   $_SESSION['pesan'] = $pesan; 
  
+     if ($pesanKesalahan === '') {
+        $minatSimpan = implode(',', $minat);
+        $semesterSimpan = (int) $semesterForm;
+
+        $stmt = mysqli_prepare($koneksi, "INSERT INTO tbl_kontak_2622500008 (nama, email, semester, tanggal, jenis_pesan, prodi, minat, pesan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+        );
+        mysqli_stmt_bind_param($stmt, "ssisssss", $nama, $email, $semesterSimpan, $tanggal, $jenisPesan, $prodi, $minatSimpan, $pesan);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+
+        $_SESSION['pesanSukses']  = 'Data berhasil disimpan ke basis data.';
+  }
+
   header('Location: index.php'); 
   exit; 
 }
@@ -172,7 +186,7 @@ $tanggal = $_SESSION['tanggal'] ?? date("Y-m-d");
 $jenisPesan = $_SESSION['jenis_pesan'] ?? '';
 $prodi = $_SESSION['prodi'] ?? '';
 $minat = $_SESSION['minat'] ?? [];
-$pesan = $_SESSION['pesan'] ?? [];
+$pesan = $_SESSION['pesan'] ?? '';
 ?> 
 <!DOCTYPE html>
 <html lang="id">
