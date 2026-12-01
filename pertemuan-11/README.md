@@ -196,7 +196,15 @@ if (!$hasil) {
 - setiap baris ditambahkan ke `$datakontak` dengan `$datakontak [] = $baris;`.
 - pengujian: halaman `index.php` berhasil dibuka tanpa error, data hasil kueri berhasil diambil dan disimpan ke dalam `$datakontak`, pemeriksaan isi larik dilakukan pada tahap F.7.
 
-// P11: pengujian sementara hasil pengambilan data.
+### F.6 Memeriksa hasil pengambilan daat
+
+- Menambahkan kode pengujian sementara `var_dump($datakontak)` yang dibungkus `echo "</pre>"` agar mudah dibaca.
+- pengujian: akses `index.php` melalui browser, muncul `var_dump()` menunjukkan `$datakontak` berisi 1 data dengan 9 indeks asosiatif sesuai nama kolom: `id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`.
+- hasil pengujian: http://localhost/2622500008-PWD-SI1A-2627o/pertemuan-11/index.php
+
+- setelah pemeriksaan selesai, kode `var_dump()` dihapus supaya tidak menjadi bagian dari tampilan akhir.
+
+// P11: - cek isi data - pengujian sementara hasil pengambilan data.
 echo "<pre>";
 var_dump($dataKontak);
 echo "</pre>";
