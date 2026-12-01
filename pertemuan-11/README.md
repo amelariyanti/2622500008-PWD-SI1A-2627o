@@ -185,6 +185,18 @@ if (!$hasil) {
 }
 - uji kegagalan: kode  `if (!$hasil) {
     die("Kueri SELECT gagal dijalankan."); }` saat saya hapus sengaja pada file index.php (pesan jdi tidak nampil dan gagal dijalankan) menghapus if justru membuat error tidak ketahuan.
-    
+
 - uji berhasil: dengan nama tabel benar tbl_kontak_2622500008, halaman tampil tanpa pesan gagal.
-- setelah pengujian, kode dikembalikan ke bentuk sesuai modul
+- setelah pengujian, kode dikembalikan ke bentuk sesuai modul.
+
+### F.5 Mengambil hasil kueri menggunakan mysqli_fetch_assoch()
+
+- Menambahkan `$datakontak` = [];` untuk menampung seluruh data kontak.
+- Menggunakan `while ($baris = mysqli_fetch_assoc($hasil))` untuk mengambil 1 baris data dalam bentuk larik asosiatif, dengan nama kolom sebagai indeks.
+- setiap baris ditambahkan ke `$datakontak` dengan `$datakontak [] = $baris;`.
+- pengujian: halaman `index.php` berhasil dibuka tanpa error, data hasil kueri berhasil diambil dan disimpan ke dalam `$datakontak`, pemeriksaan isi larik dilakukan pada tahap F.7.
+
+// P11: pengujian sementara hasil pengambilan data.
+echo "<pre>";
+var_dump($dataKontak);
+echo "</pre>";
