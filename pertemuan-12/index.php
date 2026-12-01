@@ -28,6 +28,7 @@ if (isset($_POST['nama'])) {
 }
 
 // F.5: Normalisasi data masukan
+$id = trim((string) ($_POST[`id`] ?? ''));
 $nama = trim((string) ($_POST['nama'] ?? ''));
 $email = trim((string) ($_POST['email'] ?? ''));
 $semesterForm = trim((string) ($_POST['semester'] ?? ''));
