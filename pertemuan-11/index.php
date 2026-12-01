@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pesanKesalahan .= 'Nama lengkap wajib diisi. ';
     }
     if (trim($email) === '') {
-            $pesanKesalahan .= 'Email wajib diisi. ';
+            $pesanKesalahan .= 'Format email tidak valid. ';
     }
 
     // diluar if email, sejajar:
@@ -81,27 +81,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pesanKesalahan .= 'Semester harus berupa bilangan bulat antara 1 dan 14. ';
         }
     }
-    if (trim($email) !=='') {
-            $pesanKesalahan .= 'Email wajib diisi. ';
-        }
-    if (!in_array($jenisPesan, ['pertanyaan', 'saran'], true)) {
-        $pesanKesalahan .= 'Jenis pesan tidak valid. ';
+    
     }
-    if (!in_array($prodi, ['SI', 'TI', 'BD'], true)) {
-        $pesanKesalahan .= 'Program studi tidak valid. ';
-    }
-        $minatDiizinkan = ['HTML', 'CSS'];
-
-    if (!is_array($minat)) {
-        $pesanKesalahan .= 'Format pilihan topik tidak valid. ';
-    } else {
-        foreach ($minat as $topik) {
-            if (!in_array($topik, $minatDiizinkan, true)) {
-                $pesanKesalahan .= 'Pilihan topik tidak valid. ';
-            }
-        }
-    }
-    }
+    
 
 
 // P6: PHP dasar dan pemrograman sisi peladen
