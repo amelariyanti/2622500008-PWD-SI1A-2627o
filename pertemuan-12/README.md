@@ -7,3 +7,17 @@
 - web dibuka di: localhost/2622500008-PWD-SI1A-2627o/pertemuan-12/index.php -> tampil normal P11.
 - Database: db_pwd_2622500008 sudah ada.
 - Tabel: tbl_kontak_2622500008 sudah ada sebelumnyaa dengan 8 atribut, ada perbaikan : melengkapi baris $id di index.php yg blum lengkap dari salinan P11, jadi atributnya menjadi 9.
+
+## B.3 Pemeriksaan Kesiapan Basis Data dan Tabel Kontak
+
+- Database: db_pwd_2622500008
+- Tabel: tbl_kontak_2622500008
+- Hasil cek awal:
+    - Di phpMyAdmin, kolom nama masih varchar(100)
+    - Di file db_pwd_2622500008.sql, nama masih varchar(40), email varchar(250), jenis_pesan varchar(15), minat varchar(40)
+- perbaikan yang dilakukan:
+    1. DiphpMyAdmin (Structure > change): nama diubah jadi varchar(50)
+    2. Di file db_pwd_2622500008.sql disamakan: nama jadi varchar(50), email jadi varchar(255), jenis_pesan jadi varchar(20), minat jadi varchar(50)
+- hasil akhir: semua kolom sudah sesuai modul B.3
+  id = int, nama = varchar(50), email = varchar(255), semester = tinyint, tanggal = date, jenis_pesan = varchar(20), minat = varchar(50), prodi = varchar(2), pesan = varchar(300)
+- Status: Tabel dan file SQL siap untuk pengujian CREATE P12

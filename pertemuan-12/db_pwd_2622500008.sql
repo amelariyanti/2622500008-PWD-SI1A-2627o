@@ -29,12 +29,12 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `tbl_kontak_2622500008` (
   `id` int NOT NULL,
-  `nama` varchar(40) DEFAULT NULL,
-  `email` varchar(250) DEFAULT NULL,
+  `nama` varchar(50) DEFAULT NULL,
+  `email` varchar(255) DEFAULT NULL,
   `semester` tinyint DEFAULT NULL,
   `tanggal` date DEFAULT NULL,
-  `jenis_pesan` varchar(15) DEFAULT NULL,
-  `minat` varchar(40) DEFAULT NULL,
+  `jenis_pesan` varchar(20) DEFAULT NULL,
+  `minat` varchar(50) DEFAULT NULL,
   `prodi` varchar(2) DEFAULT NULL,
   `pesan` varchar(300) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
