@@ -202,9 +202,16 @@ if (!$hasil) {
 - pengujian: akses `index.php` melalui browser, muncul `var_dump()` menunjukkan `$datakontak` berisi 1 data dengan 9 indeks asosiatif sesuai nama kolom: `id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`.
 - hasil pengujian: http://localhost/2622500008-PWD-SI1A-2627o/pertemuan-11/index.php
 
-- setelah pemeriksaan selesai, kode `var_dump()` dihapus supaya tidak menjadi bagian dari tampilan akhir.
+- setelah pemeriksaan selesai, kode `var_dump()` dihapus/diberi komentar supaya tidak menjadi bagian dari tampilan akhir.
 
 // P11: - cek isi data - pengujian sementara hasil pengambilan data.
 echo "<pre>";
 var_dump($dataKontak);
 echo "</pre>";
+
+## Ekspor basis data
+
+- Database: `db_pwd_2622500008`
+- file ekspor: `db_pwd_2622500008.sql`
+- cara ekspor: Buka phpMyAdmin > pilih database `db_pwd_2622500008`> klik tab Export > pilih Quick > Format SQL > klik  Export
+- File hasil ekspor disimpan di folder `pertemuan 11`
