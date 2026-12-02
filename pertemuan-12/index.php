@@ -242,7 +242,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $stmt = mysqli_prepare($koneksi, "INSERT INTO tbl_kontak_2622500008 (nama, email, semester, tanggal, jenis_pesan, prodi, minat, pesan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
         );
-        mysqli_stmt_bind_param($stmt, "ssssssss", $nama, $email, $semesterSimpan, $tanggal, $jenisPesan, $prodi, $minatSimpan, $pesan);
+        mysqli_stmt_bind_param($stmt, "ssisssss", $nama, $email, $semesterSimpan, $tanggal, $jenisPesan, $prodi, $minatSimpan, $pesan);
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
 

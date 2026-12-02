@@ -110,3 +110,10 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 pemeriksaan:
 - Di kode digunakan gaya OOP `$stmt = $koneksi->prepare($aqliInsert);` yang setara dengan `mysqli_prepare($koneksi, $sqlInsert)`.
 - Sudah ada `if ($stmt)` untuk lanjut ke bind_param, dan `else` untuk pesan "kueri penyimpanan data gagal disiapkan." jika persiapan gagal.
+
+## E.3 Mengikat parameter Menggunakan mysqli_stmt_bind_param()
+
+pemeriksaan:
+- digunakan `mysqli_stmt_bind_param($stmt, "ssisssss", ...)`.
+`"ssisssss"` artinya 8 parameter: `s` = string, `i` = integer untuk semester.
+- urutan variabel sesuai urutan kolom: `nama, $email, $semesterSimpan, $tanggal, $jenisPesan, $prodi, $minatSimpan, $pesan`.
