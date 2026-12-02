@@ -96,3 +96,11 @@ saat pengujian awal, email tidak valid sempat lolos karena validasi di php hanya
 
 ### kesimpulan:
 Validasi PHP berjalan benar tanpa bantuan JavaScript.
+
+## E.1 Menentukan Kueri INSERT  pada Tabel Kontak
+
+Kueri INSERT sudah ditulis di `index.php` setelah v alidasi dan setelah checkbox digabungkan.
+
+``php
+$sqlInsert = `"INSERT INTO tbl_kontak_2622500008(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
