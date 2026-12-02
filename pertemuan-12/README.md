@@ -34,3 +34,25 @@
 ### D.3 Mengambil Data Formulir
 - Mengambil data teks dari `$_POST` untuk nama, email, semester, tanggal, jenis_pesan, prodi, dan pesan
 - Menggunakan `is_string`, `?? null`, dan`trim()` supaya nilai konsisten dan tidak error jika elemen tidak di kirim.
+
+### P12 D.4 - Validasi Sisi Peladen
+## Yang dikerjakan
+- Validasi nama 3-50 karakter
+- Validasi email dengan FILTER_VALIDATE_EMAIL
+- Validasi semester angka 1-14
+- Validasi tanggal dengan checkdate
+- Validasi jenis pesan dan prodi
+- Validasi pesan maks 300 karakter
+
+## Hasil Uji
+- Nama "Ab" -> DITOLAK, muncul "Nama harus diisi 3 sampai 50 karakter"
+- Email "asal-asalan" -> DITOLAK, muncul "Alamat email tidak valid"
+- Semester "20" -> DITOLAK, muncul "Semester harus berupa angka 1 sampai 14"
+- Pesan kosong / lebih dari 300 karakter -> DITOLAK
+- Data benar -> DITERIMA dan tersimpan ke tbl_kontak_2622500008.
+
+## Kendala & Perbaikan
+- Sempat error: Undefined variable $hasil di index.php
+- Penyebab: Kode SELECT masih di dalam if ($_SERVER["REQUEST_METHOD"] === 'POST'), jadi tidak jalan saat membuka halaman (GET)
+- Perbaikan: Memindahkan penutup } if POST ke atas SELECT, sehingga SELECT selalu dijalankan
+
