@@ -1,5 +1,9 @@
 <?php
 session_start(); #P12
+$pesanSukses = $_SESSION["pesanSukses"] ?? '';
+unset($_SESSION["pesanSukses"]);
+$pesanError = $_SESSION["pesan_error"] ?? '';
+unset($_SESSION["pesan_error"]);
 
 require_once ("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebut tersedia dan tidak di muat berulang kali.
 #P11
@@ -245,6 +249,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mysqli_stmt_bind_param($stmt, "ssisssss", $nama, $email, $semesterSimpan, $tanggal, $jenisPesan, $prodi, $minatSimpan, $pesan);
        if (mysqli_stmt_execute($stmt)){
             $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
+            $_SESSION["pesanBerhasil"] = $_SESSION["status_validasi"];
 
             unset($_SESSION["form_error"]);
             unset($_SESSION["old_input"]);
@@ -258,7 +263,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mysqli_stmt_close($stmt);
 }
 
-  header('Location: index.php'); 
+// mengarahkan kembali browser ke halaman GET
+  header("Location: index.php#contact"); 
   exit; 
 }
 
@@ -391,6 +397,12 @@ $pesan = $_SESSION['pesan'] ?? '';
             </p>
 
     <form id="contactForm" action="index.php" method="post" novalidate>
+        <?php if (!empty($_SESSION['pesanBerhasil'])): ?>
+            <p class="form-feedback-success">
+                <?= htmlspecialchars($_SESSION['pesanBerhasil'], ENT_QUOTES, 'UTF-8') ?>
+            </p>
+            <?php unset($_SESSION['pesanBerhasil']); ?>
+        <?php endif; ?>
 
         <?php if ($pesanKesalahan !== ''): ?>
         <p class="form-feedback-error">

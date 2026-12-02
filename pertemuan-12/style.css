@@ -213,6 +213,14 @@
         color: #c62828;
       }
 
+      .form-feedback-success {
+        background-color: #d4edda ;
+        color: #155724;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+      }
+
       /* Layout untuk vioewport yang lebih lebar */
       @media (min-width: 768px) {
         nav {

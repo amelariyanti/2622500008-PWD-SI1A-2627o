@@ -169,3 +169,21 @@ pemeriksaan:
 - pada permintaan GET, nilai dibaca ke `$oldInput` lalu session di-`unset`.
 - Nilai `$oldInput` ditampilkan kembali di atribut `value` formulir dengan `htmlspecialchars()` agar pengguna tidak perlu mengetik ulang.
 - jika simpan berhasil, `old_input` dihapus dari session.
+
+## F.5 Mengamankan Tampilan Nilai Masukan Menggunakan htmlspecialchars()
+
+pemeriksaan:
+- Nilai `old_input` ditampilkan dengan `htmlspecialchars($oldInput["nama] ?? "", ENT_QUOTES, "UTF-8")`.
+- pesan sukses dan pesan error ditampilkan melalui fungsi `bersihkan()` di `fungsi.php` dari P11.
+- Fungsi `bersihkan()` menggunakan `htmlspecialchars(..., ENT_QUOTES, "UTF-8")` agar input tidak dieksekusi sebagai HTML / skrip.
+
+## Pertemuan 12 - PRG, Flash Message, dan Old Input
+
+1. Penerapan PRG: Setelah form POST berhasil, server melakukan `header("Location: index.php#contact")` lalu `exit`, jadi refresh tidak mengirim ulang data.
+2. Flash Message:** Pesan berhasil disimpan di `$_SESSION['pesanBerhasil']`, ditampilkan sekali di `index.php`, lalu di-`unset`.
+3. Old Input Value:** Jika validasi / simpan gagal, nilai lama dikembalikan ke form lewat `$_SESSION['old_input']` agar tidak hilang.
+4. Hasil Pengujian:
+   - PRG: Berhasil, refresh tidak duplikat data.
+   - Pesan Keberhasilan: Muncul kotak hijau "Data berhasil disimpan ke database."
+   - Pesan Kesalahan: Muncul pesan merah validasi JS/PHP.
+   - Pemulihan Nilai: Input lama tetap tampil saat gagal.
