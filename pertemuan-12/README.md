@@ -30,3 +30,7 @@
 ### D.2 Memahami Pengiriman Data Formulir Menggunakan POST
 - Menambahkan `$errors = [];` dan pengecekan `if ($_SERVER["REQUEST_METHOD"] === "POST")` di `index.php`
 - Halaman dapat diakses tanpa menjalankan pemrosesan formulir (GET), pemrosesan hanya jalan saat POST.
+
+### D.3 Mengambil Data Formulir
+- Mengambil data teks dari `$_POST` untuk nama, email, semester, tanggal, jenis_pesan, prodi, dan pesan
+- Menggunakan `is_string`, `?? null`, dan`trim()` supaya nilai konsisten dan tidak error jika elemen tidak di kirim.
