@@ -21,3 +21,8 @@
 - hasil akhir: semua kolom sudah sesuai modul B.3
   id = int, nama = varchar(50), email = varchar(255), semester = tinyint, tanggal = date, jenis_pesan = varchar(20), minat = varchar(50), prodi = varchar(2), pesan = varchar(300)
 - Status: Tabel dan file SQL siap untuk pengujian CREATE P12
+
+### D.1 Mengaktifkan Session pada Halaman Utama
+
+- Menambahkan `session_start(); #P12` di baris paling atas `pertemuan-12/index.php`
+- Diletakkan sebelum `require_once` dan sebelum tag HTML apapun, supaya session bisa dipakai untuk menampung pesan / status setelah simpan data.
