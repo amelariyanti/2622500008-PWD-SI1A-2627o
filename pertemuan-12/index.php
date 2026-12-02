@@ -142,7 +142,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pesanKesalahan .= 'Nama lengkap wajib diisi. ';
     }
     if (trim($email) === '') {
-            $pesanKesalahan .= 'Format email tidak valid. ';
+            $pesanKesalahan .= 'Email wajib diisi. ';
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $pesanKesalahan .= 'Format email tidak valid. ';
     }
 
     // diluar if email, sejajar:

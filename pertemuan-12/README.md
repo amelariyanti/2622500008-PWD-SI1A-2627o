@@ -80,3 +80,19 @@ Jika lebih dari 1 dipilih, digabung dengan `implode(",", $minatValid)`.
 
 ### Kesimpulan:
 Validasi checkbox sudah berjalan sesuai ketentuan. data kosong ditolak, data yg valid berhasil disimpan.
+
+## D.6 pengujian validasi dan normalisasi
+
+### cara pengujian:
+dikode saya pemicu validasi JS adalah `id="contactForm"`, bukan `data-validation`.
+untuk menguji PHP, `id` diubah sementara menjadi `id=contactFormOff"` agar `addEventListener("submit")` di `script.js` tidak berjalan. setelah pengujian, dikembalikan ke `id="contactForm"`.
+
+### Hasil Pengujian:
+1. Data Valid (email `amelariyanti@gmail.com`) -> Berhasil tersimpan, tidak ada error.
+2. Data Tidak Valid (email `amelariyani13) -> Gagal tersimpan, muncul error dari PHP "Format email tidak valid."
+
+## perbaikan:
+saat pengujian awal, email tidak valid sempat lolos karena validasi di php hanya mengecek email kosong, belum mengecek format. diperbaiki dengan menambahkan `filter_var($email, FILTER_VALIDATE_EMAIL)` pada validasi email form contact.
+
+### kesimpulan:
+Validasi PHP berjalan benar tanpa bantuan JavaScript.
