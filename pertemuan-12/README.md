@@ -147,9 +147,17 @@ pemeriksaan:
 - Server mengirim respons redirect ke browser agar browser melakukan permintaan GET baru.
 - Pola ini mencegah pengiriman ulang formulir saat halaman di-refresh.
 
-## F.3 Mengalihkan POST ke GET
+## F.2 Mengalihkan POST ke GET
 
 pemeriksaan: 
 - setelah `mysqli_stmt_close($stmt);`, ditambahkan `header("Location: index.php#contact");` dan `exit;`.
 - Redirect berada di akhir blok `if ($_SERVER['REQUEST_METHOD'] === 'POST')`.
 - Browser diarahkan kembali ke `index.php#contact` dalam mode GET, sehingga refresh tidak mengulangi INSERT.
+
+## F.3 Menggunakan Session untuk Flash Message
+
+pemeriksaan:
+- Pesan sukses disimpan ke `$_SESSION["status_vaidasi"]` setelah INSERT berhasil.
+- pesan gagal  disimpan ke `$_SESSION["form_errors"]` dan input lama disimpan ke `$_SESSION["old_input"]` jika INSERT gagal.
+- pada permintaa GET, nilai session dibaca ke variabel `$statusValidasi` dan `$errors`, lalu di-`unset` agar pesan hanya tampil sekali.
+- pesan ditampilkan di atas formulir dengan class `form-feedback-success` / `form-feedback-error`.
