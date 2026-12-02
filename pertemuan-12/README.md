@@ -104,3 +104,9 @@ Kueri INSERT sudah ditulis di `index.php` setelah v alidasi dan setelah checkbox
 ``php
 $sqlInsert = `"INSERT INTO tbl_kontak_2622500008(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+## E.2 Menyiapkan Statement Menggunakan mysqli_prepare()
+
+pemeriksaan:
+- Di kode digunakan gaya OOP `$stmt = $koneksi->prepare($aqliInsert);` yang setara dengan `mysqli_prepare($koneksi, $sqlInsert)`.
+- Sudah ada `if ($stmt)` untuk lanjut ke bind_param, dan `else` untuk pesan "kueri penyimpanan data gagal disiapkan." jika persiapan gagal.
