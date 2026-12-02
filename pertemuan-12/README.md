@@ -125,3 +125,10 @@ pemeriksaan:
 - Jika berhasil, simpan `status_validasi`, lalu hapus `form_errors` dan `old_input`.
 - Jika gagal, Simpan `form_errors` berisi "data gagal disimpan ke database." dan simpan `old_input`, lalu hapus `status_validasi`. 
 - Setelah itu statement ditutup dengan `mysqli_stmt_close($stmt);`.
+
+## E.5 Memeriksa Hasil Eksekusi dan Menutup Statement
+
+Pemeriksaan:
+- `mysql_stmt_close($stmt);` ditulis setelah pemeriksaan hasil `mysqli_stmt_execute($stmt)`, bukan sebelum kueri dijalankan.
+- penutupan berada di dalam kondisi `if ($stmt)`, sehingga hanya dijalankan ketika persiapan Statement berhasil.
+- Alur penyimpanan mencakup persiapan kueri, pengikatan parameter, eksekusi, pemeriksaan hasil, dan penutupan statement.
