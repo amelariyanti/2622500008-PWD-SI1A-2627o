@@ -139,3 +139,17 @@ Pemeriksaan:
 - muncul pesan "Data berhasil disimpan ke database".
 - Data baru muncul di halaman "Data kontak dari basis data", contoh: Nama amel ariyanti, Email amel ariyanti13@gmail.com, tanggal kunjungan 2026-12-02.
 - Record yang sama terverifikasi tersimpan di phpMyAdmin pada tabel `tbl_kontak_2622500008`.
+
+## F.1 Memahami Pola Post/Redirect/Get (PRG)
+
+pemeriksaan:
+- Setelah POST berhasil diproses, server tidak langsung menampilkan HTML.
+- Server mengirim respons redirect ke browser agar browser melakukan permintaan GET baru.
+- Pola ini mencegah pengiriman ulang formulir saat halaman di-refresh.
+
+## F.3 Mengalihkan POST ke GET
+
+pemeriksaan: 
+- setelah `mysqli_stmt_close($stmt);`, ditambahkan `header("Location: index.php#contact");` dan `exit;`.
+- Redirect berada di akhir blok `if ($_SERVER['REQUEST_METHOD'] === 'POST')`.
+- Browser diarahkan kembali ke `index.php#contact` dalam mode GET, sehingga refresh tidak mengulangi INSERT.
