@@ -245,7 +245,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mysqli_stmt_bind_param($stmt, "ssisssss", $nama, $email, $semesterSimpan, $tanggal, $jenisPesan, $prodi, $minatSimpan, $pesan);
        if (mysqli_stmt_execute($stmt)){
             $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
-            $_SESSION['pesanSukses']  = 'Data berhasil disimpan ke basis data.';
 
             unset($_SESSION["form_error"]);
             unset($_SESSION["old_input"]);
