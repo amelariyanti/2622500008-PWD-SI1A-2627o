@@ -26,3 +26,7 @@
 
 - Menambahkan `session_start(); #P12` di baris paling atas `pertemuan-12/index.php`
 - Diletakkan sebelum `require_once` dan sebelum tag HTML apapun, supaya session bisa dipakai untuk menampung pesan / status setelah simpan data.
+
+### D.2 Memahami Pengiriman Data Formulir Menggunakan POST
+- Menambahkan `$errors = [];` dan pengecekan `if ($_SERVER["REQUEST_METHOD"] === "POST")` di `index.php`
+- Halaman dapat diakses tanpa menjalankan pemrosesan formulir (GET), pemrosesan hanya jalan saat POST.

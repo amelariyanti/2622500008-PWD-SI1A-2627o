@@ -5,6 +5,12 @@ require_once ("fungsi.php"); #Penggunaan require_once() memastikan berkas terseb
 #P11
 require_once ("koneksi.php");
 
+// P12: Mengambil dan memvalidasi data formulir.
+$errors = [];
+if ($_SERVER["REQUEST_METHOD"] === 'POST') {
+    //pemrosesan data formulir dilakukan di dalam blok ini.
+}
+
 //P11: Mengambil data kontak dari basis data menggunakan operasi READ.
 $sql = "SELECT * FROM tbl_kontak_2622500008";
 $hasil = mysqli_query($koneksi, $sql);
