@@ -161,3 +161,11 @@ pemeriksaan:
 - pesan gagal  disimpan ke `$_SESSION["form_errors"]` dan input lama disimpan ke `$_SESSION["old_input"]` jika INSERT gagal.
 - pada permintaa GET, nilai session dibaca ke variabel `$statusValidasi` dan `$errors`, lalu di-`unset` agar pesan hanya tampil sekali.
 - pesan ditampilkan di atas formulir dengan class `form-feedback-success` / `form-feedback-error`.
+
+## F.4 Mempertahankan Input Lama (Old Input)
+
+pemeriksaan:
+- Input yang gagal validasi / gagal simpan disimpan ke `$_SESSION["old_input]`.
+- pada permintaan GET, nilai dibaca ke `$oldInput` lalu session di-`unset`.
+- Nilai `$oldInput` ditampilkan kembali di atribut `value` formulir dengan `htmlspecialchars()` agar pengguna tidak perlu mengetik ulang.
+- jika simpan berhasil, `old_input` dihapus dari session.
