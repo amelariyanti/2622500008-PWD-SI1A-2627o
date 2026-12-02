@@ -80,6 +80,23 @@ if (!in_array($prodi, ["SI", "TI"], true)) {
 if ($pesan === "" || strlen($pesan) > 300) {
     $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 }
+
+// Mengambil data checbox.
+$minatInput = $_POST["minat"] ?? [];
+$minatValid = [];
+
+if (is_array($minatInput)) {
+    foreach ($minatInput as $pilihan) {
+        if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+            $minatValid[] = $pilihan;
+        }
+    }
+}
+// validasi topik yang diminati.
+if (count($minatValid) === 0) {
+    $errors[] = "pilih minimal satu topik yang diminati.";
+}
+
 } // <- penutup if POST
 
 
@@ -218,7 +235,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $_SESSION['pesan'] = $pesan; 
  
      if ($pesanKesalahan === '') {
-        $minatSimpan = implode(',', $minat);
+        $minatSimpan = implode(",", $minatValid);
         $semesterSimpan = (int) $semesterForm;
 
         $stmt = mysqli_prepare($koneksi, "INSERT INTO tbl_kontak_2622500008 (nama, email, semester, tanggal, jenis_pesan, prodi, minat, pesan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"

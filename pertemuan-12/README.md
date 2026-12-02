@@ -56,3 +56,27 @@
 - Penyebab: Kode SELECT masih di dalam if ($_SERVER["REQUEST_METHOD"] === 'POST'), jadi tidak jalan saat membuka halaman (GET)
 - Perbaikan: Memindahkan penutup } if POST ke atas SELECT, sehingga SELECT selalu dijalankan
 
+### D.5 P12- Validasi checkbox
+
+## kode yang digunakan:
+Validasi digunakan pada bagian  POST.
+Hanya nilai `HTML`  dan `CSS` yang diterima, menggunakan`in_array`.
+Jika lebih dari 1 dipilih, digabung dengan `implode(",", $minatValid)`.
+
+### Hasil pengujian:
+
+1. Tidak memilih minat
+    - Input: Nama, email, jenis pesan, dan pesan diisi semua, tapi minat tidak dicentang.
+    - Hasil: gagal tersimpan.
+
+2. Memilih 1 topik
+    - Input: Minat dicentang `HTML` saja.
+    - Hasil: TIDAK BERHASIL tersimpan, harus di isi semua kalo ada yg tdk diisi jdi tidak tersimpan dan muncul tulisan merah
+    
+3. Memilih 2 topik
+    - Input: minat dicentang `HTML` dan `CSS`.
+    - Hasil: Berhasil tersimpan.
+    - Data muncul ditabel dengan minat `HTML, CSS`.
+
+### Kesimpulan:
+Validasi checkbox sudah berjalan sesuai ketentuan. data kosong ditolak, data yg valid berhasil disimpan.
