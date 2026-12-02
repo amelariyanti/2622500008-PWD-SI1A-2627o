@@ -132,3 +132,10 @@ Pemeriksaan:
 - `mysql_stmt_close($stmt);` ditulis setelah pemeriksaan hasil `mysqli_stmt_execute($stmt)`, bukan sebelum kueri dijalankan.
 - penutupan berada di dalam kondisi `if ($stmt)`, sehingga hanya dijalankan ketika persiapan Statement berhasil.
 - Alur penyimpanan mencakup persiapan kueri, pengikatan parameter, eksekusi, pemeriksaan hasil, dan penutupan statement.
+
+## E.6 pengujian penyimpanan data
+
+- Formulir diisi dengan data valid dan dikirim melalui browser.
+- muncul pesan "Data berhasil disimpan ke database".
+- Data baru muncul di halaman "Data kontak dari basis data", contoh: Nama amel ariyanti, Email amel ariyanti13@gmail.com, tanggal kunjungan 2026-12-02.
+- Record yang sama terverifikasi tersimpan di phpMyAdmin pada tabel `tbl_kontak_2622500008`.
