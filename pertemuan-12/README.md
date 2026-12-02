@@ -117,3 +117,11 @@ pemeriksaan:
 - digunakan `mysqli_stmt_bind_param($stmt, "ssisssss", ...)`.
 `"ssisssss"` artinya 8 parameter: `s` = string, `i` = integer untuk semester.
 - urutan variabel sesuai urutan kolom: `nama, $email, $semesterSimpan, $tanggal, $jenisPesan, $prodi, $minatSimpan, $pesan`.
+
+## E.4 Menjalankan Statement Menggunakan mysqli_stmt_execute()
+
+pemeriksaan: 
+- digunakan: `if = mysqli_stmt_execute($stmt);` untuk menjalankan INSERT.
+- Jika berhasil, simpan `status_validasi`dan `pesanSukses`, lalu hapus `form_errors` dan `old_input`.
+- Jika gagal, Simpan `form_errors` berisi "data gagal disimpan ke database." dan simpan `old_input`, lalu hapus `status_validasi`. 
+- Setelah itu statement ditutup dengan `mysqli_stmt_close($stmt);`.

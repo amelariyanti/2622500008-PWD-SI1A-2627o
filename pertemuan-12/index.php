@@ -243,11 +243,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt = mysqli_prepare($koneksi, "INSERT INTO tbl_kontak_2622500008 (nama, email, semester, tanggal, jenis_pesan, prodi, minat, pesan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
         );
         mysqli_stmt_bind_param($stmt, "ssisssss", $nama, $email, $semesterSimpan, $tanggal, $jenisPesan, $prodi, $minatSimpan, $pesan);
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_close($stmt);
+       if (mysqli_stmt_execute($stmt)){
+            $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
+            $_SESSION['pesanSukses']  = 'Data berhasil disimpan ke basis data.';
 
-        $_SESSION['pesanSukses']  = 'Data berhasil disimpan ke basis data.';
-  }
+            unset($_SESSION["form_error"]);
+            unset($_SESSION["old_input"]);
+        } else {
+            $_SESSION["form_errors"] = [
+                "Data gagal disimpan ke database."
+            ];
+            $_SESSION["old_input"] = $oldInput;
+            unset($_SESSION["status_validasi"]);
+        }
+        mysqli_stmt_close($stmt);
+}
 
   header('Location: index.php'); 
   exit; 
