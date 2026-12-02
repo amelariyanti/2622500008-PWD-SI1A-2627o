@@ -122,6 +122,6 @@ pemeriksaan:
 
 pemeriksaan: 
 - digunakan: `if = mysqli_stmt_execute($stmt);` untuk menjalankan INSERT.
-- Jika berhasil, simpan `status_validasi`dan `pesanSukses`, lalu hapus `form_errors` dan `old_input`.
+- Jika berhasil, simpan `status_validasi`, lalu hapus `form_errors` dan `old_input`.
 - Jika gagal, Simpan `form_errors` berisi "data gagal disimpan ke database." dan simpan `old_input`, lalu hapus `status_validasi`. 
 - Setelah itu statement ditutup dengan `mysqli_stmt_close($stmt);`.
