@@ -314,7 +314,7 @@ $pesan = $_SESSION['pesan'] ?? '';
     <main>
         <section id="home">
             <h2>Selamat Datang</h2>
-            <p>Halo, saya Amel Ariyanti <strong><?php echo $namaMahasiswa; ?></strong>. Saya dengan mempelajari matakuliah 
+            <p>Halo, saya <strong><?php echo $namaMahasiswa; ?></strong>. Saya sedang mempelajari matakuliah 
             PWD <strong><?php print NAMA_MATA_KULIAH; ?></strong> pada tahun akademik <?php echo $tahunAkademik;
             ?>.</p>
            
@@ -368,6 +368,8 @@ $pesan = $_SESSION['pesan'] ?? '';
                     }
                     ?>
                 </ol>
+
+                <!--
                 <h3>Semester (Perulangan while):</h3>
                         <ol>
                             <?php
