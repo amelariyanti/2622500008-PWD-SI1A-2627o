@@ -28,6 +28,7 @@ if (isset($_POST['nama'])) {
 }
 
 // F.5: Normalisasi data masukan
+
 $nama = trim((string) ($_POST['nama'] ?? ''));
 $email = trim((string) ($_POST['email'] ?? ''));
 $semesterForm = trim((string) ($_POST['semester'] ?? ''));
@@ -113,6 +114,7 @@ if ($semester < 3) {
     $keteranganSemester = "Semester akhir";
 }
 $namaProdi = ($programStudi == "SI") ? "Sistem Informasi" : (($programStudi == "TI") ? "Teknik Informatika" : "Lainnya");
+
 // Bagian 4: Percabangan switch-case-default
 switch ($programStudi) {
     case "SI":
@@ -201,7 +203,7 @@ $pesan = $_SESSION['pesan'] ?? '';
     <main>
         <section id="home">
             <h2>Selamat Datang</h2>
-            <p>Halo, saya Amel Ariyanti <strong><?php echo $namaMahasiswa; ?></strong>. Saya dengan mempelajari matakuliah 
+            <p>Halo, saya <strong><?php echo $namaMahasiswa; ?></strong>. Saya sedang mempelajari matakuliah 
             PWD <strong><?php print NAMA_MATA_KULIAH; ?></strong> pada tahun akademik <?php echo $tahunAkademik;
             ?>.</p>
            
