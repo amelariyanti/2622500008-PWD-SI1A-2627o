@@ -1,9 +1,5 @@
 <?php
 session_start(); #P12
-$pesanSukses = $_SESSION["pesanSukses"] ?? '';
-unset($_SESSION["pesanSukses"]);
-$pesanError = $_SESSION["pesan_error"] ?? '';
-unset($_SESSION["pesan_error"]);
 
 require_once ("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebut tersedia dan tidak di muat berulang kali.
 #P11
