@@ -209,8 +209,31 @@ $oldInput = $_SESSION["old_input"] ?? [];
 
 // Menghapus data sementara agar hanya ditampilkan satu kali.
 unset($_SESSION["form_errors"]);
-unset($_SESSION["old_input"]);
 unset($_SESSION["status_validasi"]);
+unset($_SESSION["old_input"]);
+
+// P13: Menerima dan memvalidasi ID record melalui GET.
+$pesanEdit = '';
+$dataEdit = null;
+
+if (isset($_GET["id"])) {
+// Memastikan parameter ID berupa teks.
+$idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : '';
+
+}
+
+// Memvalidasi ID sebagai bilangan bulat positif.
+$idValid = filter_var(
+    $idInput,
+    FILTER_VALIDATE_INT,
+    ["options" => ["min_range" => 1]]
+);
+
+if ($idValid === false) {
+$pesanEdit = "ID data tidak valid.";
+} else {
+// Proses pengambilan satu record berdasarkan ID.
+}
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
@@ -367,14 +390,14 @@ $pesanKesalahan = $pesanKesalahan ?? '';
 
                 <p>
                     Teknologi pertama yang dipelajari:
-                    <?= htmlspecialchars($teknologiWeb[0]); ?>
+                    <?= bersihkan($teknologiWeb[0]); ?>
                 </p>
 
                 <p>Daftar teknologi yang dipelajari:</p>
 
                 <ul>
                     <?php foreach ($teknologiWeb as $teknologi): ?>
-                        <li><?= htmlspecialchars($teknologi); ?></li>
+                        <li><?= bersihkan($teknologi); ?></li>
                     <?php endforeach; ?>
                 </ul>
 
@@ -520,6 +543,9 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                 <button type="reset">Batal</button>
                  <p class="form-feedback" data-form-feedback aria-live="polite"></p> 
       </form>
+      <?php if (isset($_GET["id"])): ?>
+<p><?= bersihkan($pesanEdit); ?></p>
+<?php endif; ?>
 
                 
 
@@ -530,15 +556,16 @@ $pesanKesalahan = $pesanKesalahan ?? '';
           <?php foreach ($dataKontak as $data): ?> 
             <section> 
               <!-- Data kontak ditampilkan di sini. --> 
-              <p><strong>ID:</strong> <?= htmlspecialchars($data["id"]); ?></p> 
-              <p><strong>Nama:</strong> <?= htmlspecialchars($data["nama"]); ?></p> 
-              <p><strong>Email:</strong> <?= htmlspecialchars($data["email"]); ?></p> 
-              <p><strong>Semester:</strong> <?= htmlspecialchars($data["semester"]); ?></p> 
-              <p><strong>Tanggal Kunjungan:</strong> <?= htmlspecialchars($data["tanggal"]); ?></p> 
-              <p><strong>Jenis Pesan:</strong> <?= htmlspecialchars($data["jenis_pesan"]); ?></p> 
-              <p><strong>Topik yang Diminati:</strong> <?= htmlspecialchars($data["minat"]); ?></p> 
-              <p><strong>Program Studi:</strong> <?= htmlspecialchars($data["prodi"]); ?></p> 
-              <p><strong>Pesan:</strong> <?= nl2br(htmlspecialchars($data["pesan"])); ?></p> 
+              <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p> 
+              <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
+              <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p> 
+              <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p> 
+              <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p> 
+              <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p> 
+              <p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p> 
+              <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p> 
+              <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p> 
+              <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p> 
             </section> 
           <?php endforeach; ?> 
         <?php else: ?> 
@@ -551,8 +578,8 @@ $pesanKesalahan = $pesanKesalahan ?? '';
     <footer>
         <p>
             &copy; <?= date("Y"); ?>
-            <?= htmlspecialchars($namaMahasiswa); ?>
-            [<?= htmlspecialchars($nim); ?>]
+            <?= bersihkan($namaMahasiswa); ?>
+            [<?= bersihkan($nim); ?>]
         </p>
     </footer>
 

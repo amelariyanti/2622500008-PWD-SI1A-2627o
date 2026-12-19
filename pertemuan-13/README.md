@@ -46,3 +46,37 @@ catatan hasil pemeriksaan:
 - Struktur tabel sudah diperiksa.
 - Data kontak tersedia minimal satu record.
 Tidak ditemukan kendala
+
+## D.3 Pengujian Tautan Edit dan Pengiriman Primary Key
+Hasil pemeriksaan tautan
+| ID Record | Tautan Edit | Parameter ID pada URL | Hasil                 |
+| --------- | ----------- | --------------------- | --------------------- |
+| 9         | Dipilih     | `id=9`                | [Sesuai/Tidak sesuai] |
+| 10        | Dipilih     | `id=10`               | [Sesuai/Tidak sesuai] |
+Contoh URL yang dihasilkan
+- Record ID 9: `index.php?id=9#contact`
+- Record ID 10: `index.php?id=10#contact`
+
+**Catatan hasil pengujian:**
+[Tuliskan hasil pemeriksaan aktual. Pastikan nilai parameter ID pada URL sesuai dengan ID record
+yang dipilih dan tampilan diarahkan ke bagian formulir Kontak.]
+Status pengujian: "Berhasi"
+Catatan kendala: "Tidak ada".
+
+## E.4 Pengujian Penerimaan dan Validasi Primary Key melalui GET
+Hasil pengajuan:
+| Parameter ID | Kondisi                | Hasil Aktual   |
+| 1            | Bilangan bulat positif | Lolos Validasi | 
+| abc          | Bukan bilangan bulat   | Ditolak        |
+| 0            | Dibawah batas minimal 1| Ditolak        | 
+
+URL yang di uji:
+- index.php?id=1#contact
+- index.php?id=abc#contact
+- index.php?id=0#contact
+
+catatan hasil pengujian:
+ID 1 berhasil melewati validasi tanpa pesan kesalahan. ID abc dan 0 ditolak dan menampilkan pesan "ID data tidak valid."
+
+status pengujian: Berhasil.
+catatan kendala: tidak ada
