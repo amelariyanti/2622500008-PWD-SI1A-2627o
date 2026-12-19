@@ -10,7 +10,7 @@ $hasil = mysqli_query($koneksi, $sql);
 
 // P11: Memeriksa keberhasilan kueri SELECT.
 if (!$hasil) {
-    die("kueri SELECT gagal dijalankan.");
+    die("kueri  gagal dijalankan: " . mysqli_error($koneksi));
 }
 
 // P11: Mengambil hasil kueri sebagai larik assosiatif.
@@ -19,43 +19,46 @@ while ($baris = mysqli_fetch_assoc($hasil)){
     $dataKontak[] = $baris; 
 }
 
+// p12: Mengambil dan memvalidasi data formulir.
+$errors = [];
+$oldInput = [];
 // P11: Pengujian sementara hasil pengambilan data.
 /*echo "<pre>"; 
 var_dump($dataKontak);
 echo "</pre>";*/
 
-$errors = [];
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // Mengambil data teks dari formulir.
+    // Mengambil data teks dari formulir.
     $nama = is_string($_POST["nama"] ?? null)
-    ? trim($_POST["nama"])
-    : "";
+        ? trim($_POST["nama"])
+        : "";
 
     $email = is_string($_POST["email"] ?? null)
-    ? trim($_POST["email"])
-    : "";
+        ? trim($_POST["email"])
+        : "";
 
     $semesterForm = is_string($_POST["semester"] ?? null)
-    ? trim($_POST["semester"])
-    : "";
-
-    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
-    ? trim($_POST["jenis_pesan"])
-    : "";
-
-    $prodi = is_string($_POST["prodi"] ?? null)
-    ? trim($_POST["prodi"])
-    : "";
-
-    $pesan = is_string($_POST["pesan"] ?? null)
-    ? trim($_POST["pesan"])
-    : "";
+        ? trim($_POST["semester"])
+        : "";
 
     $tanggal = is_string($_POST["tanggal"] ?? null)
-    ? trim($_POST["tanggal"])
-    : "";
+        ? trim($_POST["tanggal"])
+        : "";
+
+    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
+        ? trim($_POST["jenis_pesan"])
+        : "";
+
+    $prodi = is_string($_POST["prodi"] ?? null)
+        ? trim($_POST["prodi"])
+        : "";
+
+    $pesan = is_string($_POST["pesan"] ?? null)
+        ? trim($_POST["pesan"])
+        : "";
 
     // Mengambil data checkbox.
     $minatInput = $_POST["minat"] ?? [];
@@ -107,6 +110,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // Validasi jenis pesan.
     if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
         $errors[] = "Jenis pesan tidak valid.";
+    }
+    // Validasi topik yang diminati.
+    if (count($minatValid) === 0) {
+        $errors[] = "Pilih setidaknya satu topik yang diminati.";
     }
 
     // Validasi program studi.
@@ -186,7 +193,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             ];
 
             $_SESSION["old_input"] = $oldInput;
-            unset($_SESSION["status_validasi"]);
+            
     }
 }
 
@@ -263,7 +270,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil mahasiswa</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css" >
 </head>
 
 <body>
@@ -298,10 +305,11 @@ $pesanKesalahan = $pesanKesalahan ?? '';
             <h2>Selamat Datang</h2>
 
             <p>
-                Halo, saya <?= tebal($namaMahasiswa); ?>.
+                Halo, saya <?=
+                htmlspecialchars($namaMahasiswa); ?>.
                 Saya sedang mempelajari matakuliah
-                <strong><?= bersihkan(NAMA_MATA_KULIAH); ?></strong>
-                pada tahun akademik <?= bersihkan($tahunAkademik); ?>.
+                <strong><?= htmlspecialchars(NAMA_MATA_KULIAH); ?></strong>
+                pada tahun akademik <?= htmlspecialchars($tahunAkademik); ?>.
             </p>
 
             <img src="../foto.jpeg"
@@ -315,7 +323,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
             <article>
                 <h3>Profil Singkat</h3>
 
-                <p>Program Studi: <?php echo $namaProdi . " (" . $programStudi . ")"; ?></p>
+                <p>Program Studi: <?php echo htmlspecialchars($namaProdi) . " (" . htmlspecialchars($programStudi) . ")"; ?></p>
                 <p>Fokus program studi: <?php echo $fokusProgramStudi; ?></p>
                 <p>Status Mahasiswa <?php echo $statusAktif ? "Aktif" : "Tidak aktif"; ?></p>
                 <p>Semester: <?php echo $semester . " (" . $keteranganSemester . ")"; ?></p>
@@ -359,14 +367,14 @@ $pesanKesalahan = $pesanKesalahan ?? '';
 
                 <p>
                     Teknologi pertama yang dipelajari:
-                    <?= bersihkan($teknologiWeb[0]); ?>
+                    <?= htmlspecialchars($teknologiWeb[0]); ?>
                 </p>
 
                 <p>Daftar teknologi yang dipelajari:</p>
 
                 <ul>
                     <?php foreach ($teknologiWeb as $teknologi): ?>
-                        <li><?= bersihkan($teknologi); ?></li>
+                        <li><?= htmlspecialchars($teknologi); ?></li>
                     <?php endforeach; ?>
                 </ul>
 
@@ -391,13 +399,13 @@ $pesanKesalahan = $pesanKesalahan ?? '';
 
             <?php if ($pesanKesalahan !== ''): ?>
                 <p class="form-feedback-error">
-                    <?= bersihkan($pesanKesalahan); ?>
+                    <?= htmlspecialchars($pesanKesalahan); ?>
                 </p>
             <?php endif; ?>
 
             <p>
                 Kunjungi
-                <a target="_blank" href="<?= bersihkan(PROFIL_GITHUB); ?>">
+                <a target="_blank" href="<?= htmlspecialchars(PROFIL_GITHUB); ?>">
                     Profil Github saya
                 </a>.
             </p>
@@ -405,12 +413,12 @@ $pesanKesalahan = $pesanKesalahan ?? '';
             <?php if (count($errors) > 0) : ?>
                 <ul class="form-feedback-error">
                     <?php foreach ($errors as $error) : ?>
-                        <li><?= bersihkan($error); ?></li>
+                        <li><?= htmlspecialchars($error); ?></li>
                     <?php endforeach; ?>
                 </ul>
             <?php elseif ($statusValidasi !== '') : ?>
                 <p class="form-feedback-success">
-                    <?= bersihkan($statusValidasi); ?>
+                    <?= htmlspecialchars($statusValidasi); ?>
                 </p>
             <?php endif; ?>
 
@@ -438,7 +446,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         type="email"
                         id="email"
                         name="email"
-                        placeholder="2622500033@mahasiswa.atmaluhur.ac.id"
+                        placeholder="2622500008@mahasiswa.atmaluhur.ac.id"
                         required />
                 </div>
 
@@ -522,15 +530,15 @@ $pesanKesalahan = $pesanKesalahan ?? '';
           <?php foreach ($dataKontak as $data): ?> 
             <section> 
               <!-- Data kontak ditampilkan di sini. --> 
-              <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p> 
-              <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p> 
-              <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p> 
-              <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p> 
-              <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p> 
-              <p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p> 
-              <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p> 
-              <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p> 
-              <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p> 
+              <p><strong>ID:</strong> <?= htmlspecialchars($data["id"]); ?></p> 
+              <p><strong>Nama:</strong> <?= htmlspecialchars($data["nama"]); ?></p> 
+              <p><strong>Email:</strong> <?= htmlspecialchars($data["email"]); ?></p> 
+              <p><strong>Semester:</strong> <?= htmlspecialchars($data["semester"]); ?></p> 
+              <p><strong>Tanggal Kunjungan:</strong> <?= htmlspecialchars($data["tanggal"]); ?></p> 
+              <p><strong>Jenis Pesan:</strong> <?= htmlspecialchars($data["jenis_pesan"]); ?></p> 
+              <p><strong>Topik yang Diminati:</strong> <?= htmlspecialchars($data["minat"]); ?></p> 
+              <p><strong>Program Studi:</strong> <?= htmlspecialchars($data["prodi"]); ?></p> 
+              <p><strong>Pesan:</strong> <?= nl2br(htmlspecialchars($data["pesan"])); ?></p> 
             </section> 
           <?php endforeach; ?> 
         <?php else: ?> 
@@ -543,8 +551,8 @@ $pesanKesalahan = $pesanKesalahan ?? '';
     <footer>
         <p>
             &copy; <?= date("Y"); ?>
-            <?= bersihkan($namaMahasiswa); ?>
-            [<?= bersihkan($nim); ?>]
+            <?= htmlspecialchars($namaMahasiswa); ?>
+            [<?= htmlspecialchars($nim); ?>]
         </p>
     </footer>
 
