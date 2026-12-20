@@ -80,3 +80,47 @@ ID 1 berhasil melewati validasi tanpa pesan kesalahan. ID abc dan 0 ditolak dan 
 
 status pengujian: Berhasil.
 catatan kendala: tidak ada
+
+## F.7 Pengujian Pengambilan Satu Record Menggunakan MySQLi Prepared Statement
+
+### 1. Kueri SELECT
+Kueri yang digunakan untuk mengambil satu record berdasarkan primary key:
+```sql
+SELECT * FROM tbl_kontak_2622500008 WHERE id = ?
+### 2. Penggunaan MySQLi Prepared Statement
+qli_prepare()`: menyiapkan statement SELECT.
+- `mysqli_stmt_bind_param()`: mengikat parameter ID menggunakan tipe `i` (integer).
+- `mysqli_stmt_execute()`: menjalankan statement.
+- `mysqli_stmt_get_result()`: mengambil hasil kueri.
+- `mysqli_fetch_assoc()`: mengambil satu record dalam bentuk larik asosiatif.
+- `mysqli_free_result()`: melepaskan hasil kueri.
+- `mysqli_stmt_close()`: menutup statement.
+
+### 3. Penanganan Kondisi
+
+Kondisi                     | Pesan aplikasi |
+| ------------------------- | ---------------------------------------- |
+| Persiapan statement gagal | Kueri pengambilan data gagal disiapkan. |
+| Eksekusi kueri gagal      | Kueri pengambilan data gagal dijalankan. |
+| Hasil kueri gagal dibaca  | Hasil pengambilan data gagal dibaca. |
+| Record tidak ditemukan    | Data dengan ID tersebut tidak ditemukan. |
+| Record ditemukan          | Data berhasil ditemukan
+
+### 4. Hasil Pengujian
+
+|ID yang Diuji| Kondisi Record  |      Pesan Aktual      | Hasil |
+|-------------| ----------------| ---------------------  |-------|
+|      1      | Record tersedia | Data berhasl ditemukan.| Sesuai|
+|     122     | Record tidaktersedia| data dengan id tersebut tidak ditemukan. | sesuai |
+
+## 5. Catatan hasil pengujian 
+- pengujian dilakukan dengan membuka `index.php?id=1#contact` untuk record yang tersedia dan `index.php?id=122#contact` untuk record yg tidak tersedia.
+
+- pada awal pengujian, aplikasi menampilkan pesan "kueri pengambilan data gagal disiapkan."karena nama tabel pada kueri SELECT salah (`tbl_kontak_`).
+- kesalahan diperbaiki dengan mengganti nama tabel menjadi `tbl_kontak_2622500008`.
+- selain itu, sempat terjadi error "unclosed `{}`" karena ada kurung kurawal penutup yg kurang, dan sudah diperbaiki.
+
+- setelah perbaikan, aplikasi menampilkan pesan sesuai dengan kondisi record:
+"Data berhasil ditemukan." untuk ID 1 dan "Data dengan ID tersebut tidak ditemukan." untuk ID 122. 
+
+- status pengujian: Berhasil.

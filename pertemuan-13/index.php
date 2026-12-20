@@ -231,9 +231,46 @@ $idValid = filter_var(
 
 if ($idValid === false) {
 $pesanEdit = "ID data tidak valid.";
-} else {
-// Proses pengambilan satu record berdasarkan ID.
+} 
+
+else {
+// P13: Mengambil satu record berdasarkan ID.
+$sqlEdit = "SELECT * FROM tbl_kontak_2622500008 WHERE id = ?";
+
+$stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
+
+if (!$stmtEdit) {
+    $pesanEdit = "Kueri pengambilan data gagal disiapkan.";
+    } else {
+        // Pengikatan parameter dan eksekusi statement.
+    
+        mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
+    
+        if (!mysqli_stmt_execute($stmtEdit)) {
+            $pesanEdit = "Kueri pengambilan data gagal dijalankan.";
+        } else {
+            $hasilEdit = mysqli_stmt_get_result($stmtEdit);
+        }
+        if ($hasilEdit == false) {
+            $pesanEdit = "hasil pengambilan data gagal dibaca.";
+        } else {
+            // Mengambil dan memeriksa record.
+            $dataEdit = mysqli_fetch_assoc($hasilEdit);
+            if ($dataEdit === null) {
+                $pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
+            } else {
+                $pesanEdit = "Data berhasil ditemukan.";
+            }
+        
+            mysqli_free_result($hasilEdit);
+        }
+    }
+    if ($stmtEdit) {
+        mysqli_stmt_close($stmtEdit);
+    }
 }
+
+
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
@@ -246,8 +283,8 @@ $ipk = 4.00;
 $statusAktif = true;
 $catatanTambahan = null;
 
-const NAMA_MATA_KULIAH = "Pemrograman web Dasar";
-const PROFIL_GITHUB = "https://github.com/2622500008-amel/2622500008-PWD-SI1A-26270";
+define("NAMA_MATA_KULIAH", "Pemrograman web Dasar");
+define("PROFIL_GITHUB", "https://github.com/2622500008-amel/2622500008-PWD-SI1A-26270");
 
 // Bagian 2: Operator
 $batasSemester = 7;
