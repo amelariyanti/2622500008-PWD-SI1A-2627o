@@ -281,6 +281,11 @@ $recordDitemukan = ($dataEdit !== null);
 // menentukan sumber nilai awal formulir.
 $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
+// Mengubah data minat data minat dari database menjadi menjadi larik.
+$minatForm = $recorDitemukan
+   ? array_map('trim', explode(",", $dataEdit["minat"]))
+   : ($oldInput["minat"] ?? []);
+
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
 $nim = "2622500008";
