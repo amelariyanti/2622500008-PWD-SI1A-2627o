@@ -124,3 +124,31 @@ Kondisi                     | Pesan aplikasi |
 "Data berhasil ditemukan." untuk ID 1 dan "Data dengan ID tersebut tidak ditemukan." untuk ID 122. 
 
 - status pengujian: Berhasil.
+
+## G.1 Penentuan Sumber Nilai Formulir
+Variabel yang digunakan:
+
+| Variabel | Fungsi |
+|----------|--------|
+| `$modeEdit` | Menentukan apakah URL memuat parameter `id` |
+| `$recordDitemukan`  | Menentukan apakah record berhasil diperoleh melalui SELECT |
+| `$nilaiForm` | Menentukan sumber nilai awal formulir |
+| `oldInput` | Mempertahankan masukan sebelumnya pada formulir  tambah |
+
+Hasil pemeriksaan 
+Kode pengambilan `$oldInput` dari session: Tetap tersedia
+* Deklarasi `$modeEdit`: Sesuai
+* Deklarasi `$recordDitemukan`: Sesuai
+* Penentuan `$nilaiForm`: Sesuai
+
+**Catatan hasil pemeriksaan:**
+
+Variabel `$modeEdit`, `$recordDitemukan`, dan `$nilaiForm` dideklarasikan
+di `index.php` setelah proses pengambilan data session dan setelah proses
+pengambilan satu record berdasarkan ID (Bagian F), sehingga `$dataEdit`
+sudah terisi saat `$recordDitemukan` dihitung.
+ Kode`$oldInput = $_SESSION["old_input"] ?? [];` dari P12 tetap dipertahankan
+dan tidak diganti dengan `$dataEdit`.
+ Dengan pemisahan ini, formulir tambah
+tetap dapat mempertahankan masukan sebelumnya, sedangkan formulir edit
+dapat memakai data record hasil SELECT sebagai nilai awal.

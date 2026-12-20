@@ -175,6 +175,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             unset($_SESSION["form_errors"]);
             unset($_SESSION["old_input"]);
+
         } else {
             $_SESSION["form_errors"] = [
                 "Data gagal disimpan ke database."
@@ -212,6 +213,8 @@ unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
 
+
+
 // P13: Menerima dan memvalidasi ID record melalui GET.
 $pesanEdit = '';
 $dataEdit = null;
@@ -220,7 +223,7 @@ if (isset($_GET["id"])) {
 // Memastikan parameter ID berupa teks.
 $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : '';
 
-}
+
 
 // Memvalidasi ID sebagai bilangan bulat positif.
 $idValid = filter_var(
@@ -268,9 +271,15 @@ if (!$stmtEdit) {
     if ($stmtEdit) {
         mysqli_stmt_close($stmtEdit);
     }
+  }
 }
 
+// P13: menentukan mode formulir dan status record.
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
 
+// menentukan sumber nilai awal formulir.
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
