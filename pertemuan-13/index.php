@@ -509,6 +509,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         placeholder="Masukkan nama lengkap"
                         minlength="3"
                         maxlength="50"
+                        value="<?= bersihkan($nilaiForm["nama"] ?? ""); ?>"
                         required />
                 </div>
 
@@ -521,6 +522,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         id="email"
                         name="email"
                         placeholder="2622500008@mahasiswa.atmaluhur.ac.id"
+                        value="<?= bersihkan($nilaiForm["email"] ?? ""); ?>"
                         required />
                 </div>
 
@@ -534,6 +536,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         name="semester"
                         min="1"
                         max="14"
+                        value="<?= bersihkan($nilaiForm["semester"] ?? ""); ?>"
                         required />
                 </div>
 
@@ -545,13 +548,17 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         type="date"
                         id="tanggal"
                         name="tanggal"
+                        value="<?= bersihkan($nilaiForm["tanggal"] ?? ""); ?>"
                         required />
                 </div>
 
                 <div class="form-group">
                     <p>Jenis Pesan</p>
 
-                    <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required />
+                    <input type="radio" 
+                            id="pertanyaan" 
+                            name="jenis_pesan" 
+                            value="pertanyaan" required />
                     <label for="pertanyaan">Pertanyaan</label>
 
                     <input type="radio" id="saran" name="jenis_pesan" value="saran" />
@@ -587,7 +594,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         name="pesan"
                         maxlength="300"
                         placeholder="Tulis pesan Anda"
-                        required></textarea>
+                        required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
                 </div>
 
                 <button type="submit">Kirim</button>
