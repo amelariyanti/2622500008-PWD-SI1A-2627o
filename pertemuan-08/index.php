@@ -66,6 +66,16 @@ $tahunAkademik = "2026/2027";
                     <td>Strawberry Shortcake</td>
                     <td>Rp 35.000</td>
                 </tr>
+                <tr>
+                    <td>Blueberry Mousse Cake</td>
+                    <td>Rp 45.000</td>
+                    
+                    <td>Dragon Fruit Mousse Cake</td>
+                    <td>Rp 50.000</td>
+
+                    <td>Strawberry Cherry Cupcake</td>
+                    <td>Rp 25.000</td>
+                </tr>
             </table>
                 
                 <p>ini adalah menu favorit setiap pengunjung ke Dapur Manis 07 yang bikin pengunjung jadi kangen dan ketagihan dengan dessert yg paling the best ini.</p>
