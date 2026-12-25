@@ -463,7 +463,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
             <h2>Kontak</h2>
         <p>
             Kunjungi
-            <a target="_blank" href="https://github.com/amelariyanti/2622500008-PWD-SI1A-2627o">profil GitHub saya</a>.
+            <a target="_blank" href="https://github.com/amelariyanti/2622500008-PWD-SI1A-2627o">profil GitHub saya</a>
             </p>
 
             <?php if (count($errors) > 0): ?>
@@ -474,10 +474,14 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                 </ul>
             <?php endif; ?>
             
-                </a>.
+                </a>
             </p>
 
-            <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
+            <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
+                <?= !$modeEdit ? 'data-validation="contact"' : '' ?> 
+                action="index.php" method="post" novalidate
+                <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
+
 
                 <div class="form-group">
                     <label for="nama">Nama Lengkap</label><br />
@@ -565,8 +569,8 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                     <label for="prodi">Program Studi</label><br />
 
                     <select class="input-form" id="prodi" name="prodi" required>
-                        <option value="">-- Pilih Program Studi --</option>
-                        <option value="SI" <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
+                        <option value=">-- Pilih Program Studi --</option>
+                        <option value="SI <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
                         <option value="TI" <?= ($nilaiForm["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
                     </select>
                 </div>
@@ -585,10 +589,13 @@ $pesanKesalahan = $pesanKesalahan ?? '';
 
                 <?php if (!$modeEdit): ?>
                 <p>
-                    Formulir edit sedang dalam tahap penyajian data. penyimpanan perubahan akan diterapkan pada P14.
-                    </p> <?php else: ?>
+                    Formulir edit sedang dalam tahap penyajian data.
+                     penyimpanan perubahan akan diterapkan pada P14.
+                    </p>
+                     <?php else: ?>
                 <button type="submit">Kirim</button>
-                <button type="reset">Batal</button><?php endif; ?>
+                <button type="reset">Batal</button>
+                <?php endif; ?>
                  <p class="form-feedback" data-form-feedback aria-live="polite"></p> 
       </form>
       <?php if (isset($_GET["id"])): ?>
