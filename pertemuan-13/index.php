@@ -569,8 +569,8 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                     <label for="prodi">Program Studi</label><br />
 
                     <select class="input-form" id="prodi" name="prodi" required>
-                        <option value=">-- Pilih Program Studi --</option>
-                        <option value="SI <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
+                        <option value="">-- Pilih Program Studi --</option>
+                        <option value="SI" <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
                         <option value="TI" <?= ($nilaiForm["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
                     </select>
                 </div>
@@ -591,7 +591,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                 <p>
                     Formulir edit sedang dalam tahap penyajian data.
                      penyimpanan perubahan akan diterapkan pada P14.
-                    </p>
+                </p>
                      <?php else: ?>
                 <button type="submit">Kirim</button>
                 <button type="reset">Batal</button>
