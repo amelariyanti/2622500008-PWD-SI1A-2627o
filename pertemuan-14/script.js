@@ -14,7 +14,7 @@ navToggle.addEventListener("click", () => {
 }); 
  
 const contactForm = document.getElementById("contactForm"); 
-const formFeedback = document.getElementById("formFeedback"); 
+const formFeedback = document.querySelector("[data-form-feedback]"); 
  
 const namaInput = document.getElementById("nama"); 
 const emailInput = document.getElementById("email"); 

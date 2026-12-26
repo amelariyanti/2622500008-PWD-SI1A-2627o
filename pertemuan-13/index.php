@@ -85,8 +85,6 @@ $oldInput = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
  // === semua pemrosesan form ada Di Dalam blok ini ===
 
- header("Location: index.php#contact");
- exit;
 
     // Mengambil data teks dari formulir.
     $nama = is_string($_POST["nama"] ?? null)
@@ -238,7 +236,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 "Data kontak gagal disimpan ke database."
                 ];
 
-            $_SESSION["form_data"] = $oldInput;
+            $_SESSION["old_input"] = $_SESSION["form_data"];
             unset($_SESSION["status_validasi"]);
         }
 
@@ -250,7 +248,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             "Kueri penyimpanan data gagal disiapkan."
             ];
 
-            $_SESSION["form_data"] = $oldInput;
+            $_SESSION["old_input"] = $_SESSION["form_data"];
             
     }
 }
@@ -279,6 +277,7 @@ $recordDitemukan = ($dataEdit !== null);
 $minatForm = $recordDitemukan
    ? array_map('trim', explode(",", $dataEdit["minat"]))
    : ($oldInput["minat"] ?? []);
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
@@ -466,6 +465,10 @@ $pesanKesalahan = $pesanKesalahan ?? '';
             <a target="_blank" href="https://github.com/amelariyanti/2622500008-PWD-SI1A-2627o">profil GitHub saya</a>
             </p>
 
+            <?php if ($statusValidasi !== ''): ?>
+            <p class="form-feedback-success"><?= bersihkan($statusValidasi); ?></p>
+            <?php endif; ?>
+
             <?php if (count($errors) > 0): ?>
                 <ul class="form-feedback-error">
                     <?php foreach ($errors as $error): ?>
@@ -474,8 +477,6 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                 </ul>
             <?php endif; ?>
             
-                </a>
-            </p>
 
             <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
                 <?= !$modeEdit ? 'data-validation="contact"' : '' ?> 
@@ -544,11 +545,11 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                             id="pertanyaan" 
                             name="jenis_pesan" 
                             value="pertanyaan" required
-                            <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?> />
+                            <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?> />
                     <label for="pertanyaan">Pertanyaan</label>
                           
                     <input type="radio" id="saran" name="jenis_pesan" value="saran" 
-                    <?= ($NilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> />
+                    <?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> />
                     <label for="saran">Saran</label>
                 </div>
 
@@ -587,7 +588,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
                 </div>
 
-                <?php if (!$modeEdit): ?>
+                <?php if ($modeEdit): ?>
                 <p>
                     Formulir edit sedang dalam tahap penyajian data.
                      penyimpanan perubahan akan diterapkan pada P14.
