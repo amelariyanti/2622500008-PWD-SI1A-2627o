@@ -22,13 +22,13 @@ while ($baris = mysqli_fetch_assoc($hasil)){
 }
 
 // P13: Menerima dan memvalidasi ID record melalui GET.
-$pesanEdit = '';
+$pesanEdit = "";
 $dataEdit = null;
 $idInput = "";
 
 if (isset($_GET["id"])) {
     // Memastikan parameter ID berupa teks.
-    $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : '';
+    $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : "";
 }
     
     // Memvalidasi ID sebagai bilangan bulat positif.
@@ -37,6 +37,8 @@ if (isset($_GET["id"])) {
         FILTER_VALIDATE_INT,
         ["options" => ["min_range" => 1]]
     );
+
+    // menangani ID tidak valid atau tidak ditemukan.
 
     if ($idValid === false) {
         $pesanEdit = "ID data tidak valid.";
@@ -73,6 +75,8 @@ if (isset($_GET["id"])) {
                 }
             }
             if ($stmtEdit) {
+
+            // Menutup statement setelah seluruh pemeriksaan selesai.
                 mysqli_stmt_close($stmtEdit);
             }
         }
@@ -192,6 +196,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         "prodi"       => $prodi,
         "pesan"       => $pesan,
     ];
+
     
     if (count($errors) > 0) {
         $_SESSION["form_errors"] = $errors;
@@ -230,13 +235,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             unset($_SESSION["form_errors"]);
             unset($_SESSION["old_input"]);
-
         } else {
             $_SESSION["form_errors"] = [
                 "Data kontak gagal disimpan ke database."
                 ];
 
-            $_SESSION["old_input"] = $_SESSION["form_data"];
+            $_SESSION["old_input"] =
+            $oldInput;
             unset($_SESSION["status_validasi"]);
         }
 
@@ -248,7 +253,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             "Kueri penyimpanan data gagal disiapkan."
             ];
 
-            $_SESSION["old_input"] = $_SESSION["form_data"];
+            $_SESSION["old_input"] = $oldInput;
+            unset($_SESSION["status_validasi"]);
             
     }
 }
