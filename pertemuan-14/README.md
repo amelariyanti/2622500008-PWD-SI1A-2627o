@@ -32,11 +32,11 @@ Tahap A- Pendahuluan
 
 ## B.1 Pemeriksaan Artefak P13
 - Direktori sumber: `pertemuan - 13/`
-- status aplikasi: [Dapat dijalankan]
-- Tampilan profil dan navigasi: [Berfungsi]
-- Fitur READ: [Data berhasil ditampilkan]
-- Formulir edit: [Data record berhasil ditampilkan]
-- Fitur CREATE: [Berhasil]
+- status aplikasi: Dapat dijalankan
+- Tampilan profil dan navigasi: Berfungsi
+- Fitur READ: Data berhasil ditampilkan
+- Formulir edit: Data record berhasil ditampilkan
+- Fitur CREATE: Berhasil
 
 Catatan hasil pemeriksaan:
  *Daftar data kontak (READ)*
@@ -48,9 +48,7 @@ Catatan hasil pemeriksaan:
 
  *Formulir tambah (CREATE)*
  Awalnya tombol kirim dan batal tidak tampil karena kondisi $modeEdit terbalik, lalu sudah diperbaiki. setelah itu tombol kirim belum berfungsi. penyebab yg ditemukan: scrip.js mencari id "formFeedback" yang tidak ada di index.php. Hasil setelah perbaikan telah di uji dan semuanya udh pas.
-**Status pemeriksaan:** [Berhasil]
-**Catatan kendala:**
-[Tuliskan kendala yang ditemukan.]
+**Status pemeriksaan:** Berhasil
 
 ## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
 
@@ -148,3 +146,15 @@ Status pembelajaran: Selesai
 
 Perubahan kode: Belum ada. 
 Pembahasan bagian C berfokus pada pemahaman konsep dan alur pengembangan P14.
+
+## D.1 Pemeriksaan Struktur Formulir Edit
+- Berkas yang diperiksa: `index.php`
+- Elemen formulir: `#contactForm`
+- Metode formulir: `POST`
+- Tujuan pengiriman: `index.php`
+- Pencegahan pengiriman pada mode edit: Ditemukan
+- Data lama pada formulir edit: Ditampilkan
+- Tombol formulir tambah: Tersedia
+**Hasil pemeriksaan aktual:**
+Formulir menggunakan metode POST dengan tujuan `index.php` dan atribut `novalidate`. pada mode edit, data lama ditampilkan dan pengiriman dicegah dengan `onsubmit="return false;"`. pada mode tambah, tombol kirim dan batal tersedia.
+**Status pemeriksaan:** Selesai
