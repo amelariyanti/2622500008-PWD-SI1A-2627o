@@ -158,3 +158,19 @@ Pembahasan bagian C berfokus pada pemahaman konsep dan alur pengembangan P14.
 **Hasil pemeriksaan aktual:**
 Formulir menggunakan metode POST dengan tujuan `index.php` dan atribut `novalidate`. pada mode edit, data lama ditampilkan dan pengiriman dicegah dengan `onsubmit="return false;"`. pada mode tambah, tombol kirim dan batal tersedia.
 **Status pemeriksaan:** Selesai
+
+## D.2 Mengaktifkan Pengiriman Formulir Edit
+
+- Berkas: `index.php`
+- Lokasi perubahan: Elemen pembuka `#contactForm`
+- Metode pengiriman: `POST`
+- Atribut `onsubmit="return false;"`: Sudah dihapus
+
+**Hasil pemeriksaan aktual:**
+
+Atribut `onsubmit="return false;"` sudah tidak ada pada elemen formulir. Metode POST, tujuan `index.php`, dan `novalidate` tetap digunakan.
+
+**Status:** Selesai
+
+**Catatan:** 
+Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan pada tahap berikutnya.
