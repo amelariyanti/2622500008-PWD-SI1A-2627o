@@ -115,3 +115,36 @@ Basis data dan tabel kontak tersedia. Tabel memiliki 9 atribut, dengan `id` seba
 **Catatan kendala:**
 
 Tidak ada kendala. Atribut selain `id` mengizinkan Null sejak tabel dibuat pada P13, berbeda dengan contoh di modul. validasi agar data tidak kosong dilakukan di php.
+
+## C. Pemahaman Alur Validasi dan Penyimpanan perubahan Data
+
+Materi yang telah dipelajari: 
+
+C.2: form edit mengirim data lewat POST, beserta aksi=update dan id.
+C.3: PHP membedakan aksi tambah (data baru) dan update (ubah data).
+C.4: id harus angka bulat minimal 1, dan datanya harus ada di database.
+C.5: isian dibersihkan dengan trim(), lalu divalidasi. Sebagian besar aturan ini sudah ada di kodemu dari P13.
+C.6: perubahan disimpan dengan Prepared Statement, dan WHERE id = ? memastikan hanya satu data yang berubah.
+
+## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
+
+Materi yang telah dipelajari:
+
+1. Alur UPDATE tahap kedua.
+2. Pengiriman data formulir edit menggunakan POST.
+3. Pemeriksaan metode permintaan dan aksi formulir.
+4. Validasi primary key sebelum UPDATE.
+5. Normalisasi dan validasi data masukan.
+6. Penyimpanan perubahan menggunakan MySQLi Prepared Statement.
+7. Pola Post-Redirect-Get (PRG) dan flash message.
+8. Pemertahanan nilai masukan menggunakan session.
+9. Verifikasi perubahan melalui operasi READ.
+
+Hasil pemahaman:
+
+Data lama ditampilkan di formulir edit, lalu perubahan dikirim dengan POST beserta aksi update dan id. PHP memeriksa id, membersihkan dan memvalidasi isian, serta memastikan record tersedia sebelum menjalankan UPDATE. Jika gagal, pesan kesalahan dan isian sebelumnya disimpan di session. Setelah diproses, halaman dialihkan (PRG), pesan hasil ditampilkan, dan perubahan diperiksa lewat daftar data (READ).
+
+Status pembelajaran: Selesai
+
+Perubahan kode: Belum ada. 
+Pembahasan bagian C berfokus pada pemahaman konsep dan alur pengembangan P14.
