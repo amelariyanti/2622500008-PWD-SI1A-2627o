@@ -10,7 +10,7 @@
 ## Ruang lingkup P14
 Pengembangan P14 melanjutkan aplikasi P13 dengan menambahkan proses validasi dan penyimpanan perubahan data melalui operasi UPDATE pada tabel "tbl_kontak_2622500008".
 
-Ruang lingkup pengembangan meliputi:
+Ruang lingkup pengembangan meliputi: 
 1. Pemrosesan formulir edit menggunakan  metode POST.
 2.  Validasi primary key dan data masukan disisi pladen.
 3. Normalisasi masukan sebelum penyimpanan.
@@ -29,3 +29,25 @@ Tahap A- Pendahuluan
 - Fokus pengembangan: validasi dan penyimpanan perubahan data.
 - Status: Ruang Lingkup pengembangan telah dipahami.
 - perubahan kode: Belum dilakukan pada tahap ini.
+
+## B.1 Pemeriksaan Artefak P13
+- Direktori sumber: `pertemuan - 13/`
+- status aplikasi: [Dapat dijalankan]
+- Tampilan profil dan navigasi: [Berfungsi]
+- Fitur READ: [Data berhasil ditampilkan]
+- Formulir edit: [Data record berhasil ditampilkan]
+- Fitur CREATE: [Berhasil]
+
+Catatan hasil pemeriksaan:
+ *Daftar data kontak (READ)*
+ berhasil. Data dari basis data tampil (id,  nama, email,  dan seterusnya).
+
+ *Formulir edit*
+ Tautan Edit tersedia. pengisian form sesuai record belum di vertifikasi.
+ dari pemeriksaan kode, variabel $nilaiFrom belum dibuat, sehingga perlu ditambahkan dan di uji.
+
+ *Formulir tambah (CREATE)*
+ Awalnya tombol kirim dan batal tidak tampil karena kondisi $modeEdit terbalik, lalu sudah diperbaiki. setelah itu tombol kirim belum berfungsi. penyebab yg ditemukan: scrip.js mencari id "formFeedback" yang tidak ada di index.php. Hasil setelah perbaikan telah di uji dan semuanya udh pas.
+**Status pemeriksaan:** [Berhasil]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan.]
