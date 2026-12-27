@@ -51,3 +51,39 @@ Catatan hasil pemeriksaan:
 **Status pemeriksaan:** [Berhasil]
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan.]
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+
+**Lokasi direktori proyek:**
+
+`C:\laragon\www\2622500008-PWD-SI1A-2627o\pertemuan-14\`
+
+**Hasil pemeriksaan struktur direktori:**
+
+- `index.php`: Tersedia
+- `fungsi.php`: Tersedia
+- `koneksi.php`: Tersedia
+- `script.js`: Tersedia
+- `style.css`: Tersedia
+- `README.md`: Tersedia
+- `database p14.sql`: Tersedia
+- Direktori `img/` dan berkas `foto-profil.jpg`: Tersedia
+
+**Hasil pemeriksaan layanan:**
+
+- Apache: Berjalan
+- MySQL: Berjalan
+
+**Alamat aplikasi P14:**
+
+`http://localhost/2622500008-PWD-SI1A-2627o/pertemuan-14/index.php`
+
+**Hasil pengujian aplikasi:**
+
+- Halaman utama: Dapat diakses
+- Penyajian data kontak: Belum diperiksa
+
+**Catatan pengerjaan:**
+
+- Basis data diekspor melalui phpMyAdmin menjadi `database p14.sql`.
+- Foto profil sempat tidak tampil karena lokasi berkas tidak sesuai dengan kode, lalu diperbaiki ke `img/foto-profil.jpg`.
