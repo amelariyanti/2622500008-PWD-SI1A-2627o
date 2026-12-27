@@ -382,7 +382,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                 pada tahun akademik <?= htmlspecialchars($tahunAkademik); ?>.
             </p>
 
-            <img src="../foto.jpeg"
+            <img src="img/foto-profil.jpg"
           alt="Foto Profil Amel Ariyanti"
           width="200" /> 
         </section>
