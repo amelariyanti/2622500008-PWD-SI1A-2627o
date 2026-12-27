@@ -87,3 +87,31 @@ Catatan hasil pemeriksaan:
 
 - Basis data diekspor melalui phpMyAdmin menjadi `database p14.sql`.
 - Foto profil sempat tidak tampil karena lokasi berkas tidak sesuai dengan kode, lalu diperbaiki ke `img/foto-profil.jpg`.
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- Nama basis data: `db_pwd_2622500008`
+- Nama tabel: `tbl_kontak_2622500008`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: Ya
+- Jumlah record saat pemeriksaan: [16 record]-> record ini hanya untuk percobaan, jdi maaf ya kalo isi pesannya tdk jls
+- Record yang tersedia untuk pengujian: ID 1
+
+**Hasil pemeriksaan:**
+
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
+- Struktur atribut sesuai: Ya
+- Primary key dan `AUTO_INCREMENT` sesuai: Ya
+- Record kontak tersedia: Ya
+
+**Catatan hasil pemeriksaan:**
+
+Basis data dan tabel kontak tersedia. Tabel memiliki 9 atribut, dengan `id` sebagai primary key dan AUTO_INCREMENT. Data kontak tersedia untuk pengujian.
+
+**Status pemeriksaan:** Berhasil
+
+**Catatan kendala:**
+
+Tidak ada kendala. Atribut selain `id` mengizinkan Null sejak tabel dibuat pada P13, berbeda dengan contoh di modul. validasi agar data tidak kosong dilakukan di php.
