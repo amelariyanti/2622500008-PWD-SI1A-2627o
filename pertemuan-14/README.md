@@ -174,3 +174,25 @@ Atribut `onsubmit="return false;"` sudah tidak ada pada elemen formulir. Metode 
 
 **Catatan:** 
 Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan pada tahap berikutnya.
+
+## D.3 Menambahkan Aksi Formulir dan Primary Key
+
+- Berkas: `index.php`
+- Lokasi penambahan: Setelah elemen pembuka `<form>` dan sebelum `form-feedback`.
+- Input tersembunyi `aksi`: Sudah ditambahkan
+- Input tersembunyi `id` pada mode edit: Sudah ditambahkan
+
+**Hasil pemeriksaan formulir edit:**
+
+- Nilai `aksi`: update
+- Nilai `id`: 1
+
+**Hasil pemeriksaan formulir tambah:**
+
+- Nilai `aksi`: tambah
+
+**Status:** Selesai
+
+**Catatan kendala:**
+
+Input `aksi=tambah` awalnya tidak muncul, nilai `id` sempat memiliki spasi, dan ada tag `<p>` yang tidak lengkap. Kode sudah diperbaiki.
