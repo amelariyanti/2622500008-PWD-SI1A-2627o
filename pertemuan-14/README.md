@@ -197,7 +197,7 @@ Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditamb
 
 Input `aksi=tambah` awalnya tidak muncul, nilai `id` sempat memiliki spasi, dan ada tag `<p>` yang tidak lengkap. Kode sudah diperbaiki.
 
-D.4 Pemisahan Tombol Formulir Tambah dan Edit
+**D.4 Pemisahan Tombol Formulir Tambah dan Edit**
 **Hasil Pemeriksaan formulir tambah:**
 - Tombol kirim: Ditampilkan.
 - Tombol Batal: Ditampilkan.
@@ -214,3 +214,12 @@ semua tombol pada formulir tambah dan edit berfungsi dan ditampilkan sesuai kete
 
 **catatan kendala:**
 tidak ada.
+
+**E.1 Pemeriksaan Metode Permintaan**
+- **Berkas:** index.php
+- **Pemeriksaan:** $_SERVER["REQUEST_METHOD"] === "POST"
+- **kondisi pemeriksaan:** Tetap tersedia.
+- **posisi pemeriksaan:** sebelum pemrosesan data formulir.
+
+**Hasil Pemeriksaan:** sebelum pemrosesan data formulir.
+**status:** selesai.
