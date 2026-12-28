@@ -293,3 +293,12 @@ Pemeriksaan aksi formulir sudah ditambahkan di dalam blok POST. Aksi hanya mener
 
 **Catatan kendala:**
 Tidak ada.
+
+**Hasil pemeriksaan aktual:**
+
+Seluruh data formulir diambil melalui $_POST. Data teks diperiksa dengan is_string() dan trim(). Checkbox minat diperiksa dengan is_array(), dibatasi pada HTML dan CSS, lalu pilihan ganda dihapus, menambahkan kode $minatValid = array_values(array_unique($minatValid)) pada kode pengambilan data formulir(untuk penghapusan pilihan ganda) .
+
+**Status:** Selesai.
+
+**Catatan kendala:**
+tidak ada.
