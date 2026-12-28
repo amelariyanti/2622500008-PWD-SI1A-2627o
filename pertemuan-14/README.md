@@ -259,3 +259,37 @@ Status: Selesai.
 Catatan kendala:
 
 Tidak ada.
+
+E.4 Pemeriksaan Urutan Validasi
+
+- Pemeriksaan aksi formulir: Sesuai.
+- Validasi primary key: Sesuai.
+- Penanganan aksi tidak valid: Menggunakan session, redirect, dan exit.
+- Penanganan ID tidak valid: Menggunakan session, redirect, dan exit.
+
+Hasil pemeriksaan aktual:
+
+Urutan pemeriksaan aksi formulir dan primary key sudah sesuai dengan modul. Proses dihentikan apabila ditemukan data yang tidak valid.
+
+Status: Selesai.
+
+Catatan kendala:
+
+Tidak ada.
+
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+**Hasil pemeriksaan kode:**
+- Aksi formulir tidak valid: Ditangani
+- Primary key tidak valid: ditangani
+- Pesan kesalahan disimpan melalui session: ya
+- Redirect dilakukan: ya
+- Pemrosesan dihentikan menggunakan `exit`: ya
+- Urutan pemeriksaan: Sesuai.
+
+**Catatan hasil pemeriksaan:**
+Pemeriksaan aksi formulir sudah ditambahkan di dalam blok POST. Aksi hanya menerima nilai `tambah` atau `update`. Jika tidak valid, aplikasi menampilkan pesan kesalahan dan menghentikan proses.
+
+**Status:** Selesai.
+
+**Catatan kendala:**
+Tidak ada.
