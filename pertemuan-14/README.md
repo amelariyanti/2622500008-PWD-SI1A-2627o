@@ -241,3 +241,21 @@ Status: Selesai.
 Catatan kendala:
 
 Tidak ada.
+
+E.2 Pemeriksaan Aksi Formulir
+
+- Berkas: "index.php"
+- Variabel aksi: "$aksiForm"
+- Nilai yang diizinkan: "tambah" dan "update".
+- Pemeriksaan menggunakan: "in_array()".
+- Penanganan aksi tidak valid: Session, redirect, dan "exit".
+
+Hasil pemeriksaan aktual:
+
+Kode pemeriksaan aksi formulir sudah ditambahkan di dalam blok POST sebelum pengambilan data formulir. Nilai aksi sesuai dengan hidden input formulir.
+
+Status: Selesai.
+
+Catatan kendala:
+
+Tidak ada.
