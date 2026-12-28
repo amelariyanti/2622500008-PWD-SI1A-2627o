@@ -196,3 +196,21 @@ Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditamb
 **Catatan kendala:**
 
 Input `aksi=tambah` awalnya tidak muncul, nilai `id` sempat memiliki spasi, dan ada tag `<p>` yang tidak lengkap. Kode sudah diperbaiki.
+
+D.4 Pemisahan Tombol Formulir Tambah dan Edit
+**Hasil Pemeriksaan formulir tambah:**
+- Tombol kirim: Ditampilkan.
+- Tombol Batal: Ditampilkan.
+
+**Hasil Pemeriksaan formulir edit:**
+- Tombol simpan perubahan: Ditampilkan.
+- Tautan Batal: Ditampilkan.
+-  Tujuan tautan batal: sesuai.
+
+**Hasil pemeriksaan record tidak ditemukan:**
+semua tombol pada formulir tambah dan edit berfungsi dan ditampilkan sesuai ketentuan yg ada dimodul. record yang tidak ditemukan tidak menampilkan tombol pengiriman.
+
+**status:** selesai.
+
+**catatan kendala:**
+tidak ada.

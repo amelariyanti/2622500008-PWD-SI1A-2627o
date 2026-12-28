@@ -495,8 +495,6 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                 <input type="hidden" name="aksi" value="tambah" />
             <?php endif; ?>
 
-            <p class="form-feedback" 
-
                 <div class="form-group">
                     <label for="nama">Nama Lengkap</label><br />
 
@@ -601,15 +599,14 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
                 </div>
 
-                <?php if ($modeEdit): ?>
-                <p>
-                    Formulir edit sedang dalam tahap penyajian data.
-                     penyimpanan perubahan akan diterapkan pada P14.
-                </p>
-                     <?php else: ?>
+            <?php if ($modeEdit && $recordDitemukan): ?>
+                <button type="submit">Simpan Perubahan</button>
+                <a href="index.php#contact">Batal</a>
+            <?php elseif (!$modeEdit): ?>
                 <button type="submit">Kirim</button>
                 <button type="reset">Batal</button>
                 <?php endif; ?>
+
                  <p class="form-feedback" data-form-feedback aria-live="polite"></p> 
       </form>
       <?php if (isset($_GET["id"])): ?>
