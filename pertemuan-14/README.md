@@ -340,3 +340,37 @@ Validasi sisi peladen telah disesuaikan untuk memeriksa nama, email, semester, t
 **Catatan kendala:**
 
 Tidak ada.
+
+## F.4 Penyusunan Nilai Masukan
+
+- Nama larik: `$oldInput`
+- Jumlah elemen: 8
+- Data yang disimpan: nama, email, semester, tanggal, jenis pesan, minat, program studi, dan pesan.
+
+**Hasil pemeriksaan aktual:**
+
+Delapan elemen formulir sudah dimasukkan ke dalam $oldInput dan nama setiap kunci sesuai dengan nama elemen formulir.
+
+**Status:** Selesai.
+
+**Catatan kendala:**
+
+Tidak ada.
+
+## F.5 Penanganan Kesalahan Validasi
+
+- Pemeriksaan kesalahan: `count($errors) > 0`
+- Session pesan kesalahan: `$_SESSION["form_errors"]`
+- Session nilai masukan: `$_SESSION["old_input"]`
+- Penghapusan pesan keberhasilan sebelumnya: `unset($_SESSION["status_validasi"])`
+- Proses penyimpanan hanya dilanjutkan jika tidak terdapat kesalahan.
+
+**Hasil pemeriksaan aktual:**
+
+Pesan kesalahan dan nilai masukan disimpan ke session jika validasi gagal. Proses penyimpanan hanya berjalan jika $errors kosong.
+
+**Status:** Selesai.
+
+**Catatan kendala:**
+
+Tidak ada.

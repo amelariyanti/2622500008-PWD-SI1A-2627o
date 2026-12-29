@@ -205,8 +205,9 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
 
     
     if (count($errors) > 0) {
+        // Menyimpan pesan kesalahan dan input lama ke session.
         $_SESSION["form_errors"] = $errors;
-        $_SESSION["old_input"] = $_SESSION["form_data"];
+        $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
     } else {
     // Menggabungkan pilihan minat menjadi satu teks.
