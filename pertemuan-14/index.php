@@ -189,11 +189,8 @@ if (count($minatValid) === 0) $errors[] = "Pilih minimal satu topik yang diminat
 if (!in_array($prodi, ["SI", "TI"], true)) $errors[] = "Program studi tidak valid.";
 if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 
-// Menyimpan input untuk ditampilkan kembali jika validasi gagal.
-$oldInput = [];
-
-    // Menyimpan semua data formulir ke dalam satu larik asosiatif di session.
-    $_SESSION["form_data"] = [
+    // Menyimpan input untuk ditampilkan kembali jika validasi gagal.
+    $oldInput = [
         "nama"        => $nama,
         "email"       => $email,
         "semester"    => $semesterForm,
@@ -203,6 +200,8 @@ $oldInput = [];
         "prodi"       => $prodi,
         "pesan"       => $pesan,
     ];
+    // Menyimpan semua data formulir ke dalam satu larik asosiatif di session.
+    $_SESSION["form_data"] = $oldInput;
 
     
     if (count($errors) > 0) {
