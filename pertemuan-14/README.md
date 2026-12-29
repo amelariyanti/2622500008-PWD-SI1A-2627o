@@ -302,3 +302,41 @@ Seluruh data formulir diambil melalui $_POST. Data teks diperiksa dengan is_stri
 
 **Catatan kendala:**
 tidak ada.
+
+**Hasil pemeriksaan aktual:**
+## F.3 Validasi Data Masukan
+Validasi sisi peladen telah disesuaikan untuk memeriksa nama, email, semester, tanggal, jenis
+pesan, minat, program studi, dan pesan.
+**Hasil pemeriksaan aktual:**
+- Nama: [Sesuai/Belum sesuai]
+- Email: [Sesuai/Belum sesuai]
+- Semester: Sesuai
+
+Data teks sudah dinormalisasi dengan trim(). Pilihan checkbox dibatasi pada HTML dan CSS dengan in_array(), duplikasi dihapus dengan array_unique(), dan indeks disusun ulang dengan array_values().
+
+**Status:** Selesai.
+
+**Catatan kendala:**
+
+Tidak ada.
+
+## F.3 Validasi Data Masukan
+
+Validasi sisi peladen telah disesuaikan untuk memeriksa nama, email, semester, tanggal, jenis pesan, minat, program studi, dan pesan.
+
+**Hasil pemeriksaan aktual:**
+
+- Nama: Sesuai
+- Email: Sesuai
+- Semester: Sesuai
+- Tanggal: Sesuai
+- Jenis pesan: Sesuai
+- Minat: Sesuai
+- Program studi: Sesuai
+- Pesan: Sesuai
+
+**Status:** Selesai.
+
+**Catatan kendala:**
+
+Tidak ada.
