@@ -80,7 +80,7 @@ if (isset($_GET["id"])) {
                 mysqli_stmt_close($stmtEdit);
             }
         }
-    // p12: Mengambil dan memvalidasi data formulir.
+    // p12/p14: Memproses formulir tambah dan edit.
 $errors = [];
 $oldInput = [];
 
@@ -89,7 +89,8 @@ $oldInput = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 // P14
-$aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : ""; 
+$aksiForm = is_string($_POST["aksi"] ?? null) 
+? $_POST["aksi"] : ""; 
 $idUpdate = null;
 
 // P14: Memastikan aksi formulir sesuai dengan operasi yang diizinkan.
@@ -209,7 +210,8 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
         $_SESSION["form_errors"] = $errors;
         $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
-    } elseif ($aksiForm === "update") {
+
+} elseif ($aksiForm === "update") {
   // Memastikan primary key valid benar-benar menunjuk record yang ada.
   $sqlCek = "SELECT id FROM tbl_kontak_2622500008 WHERE id = ?";
   $stmtCek = mysqli_prepare($koneksi, $sqlCek);
@@ -227,55 +229,16 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
 
     mysqli_stmt_close($stmtCek);
   }
+
   if (!$recordAda) {
-    $_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
+    $_SESSION["form_errors"] = ["Data yang akan diubah atau tidak dapat diperiksa."];
     $_SESSION["old_input"] = $oldInput;
-  } else {
-    $minat = implode(", ", $minatValid);
-    $sqlUpdate = "UPDATE tbl_kontak_2622500008 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
-    $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
-  }
-  
-} elseif ($aksiForm === "update") {
-  // Memastikan primary key valid benar-benar menunjuk record yang ada.
-  $sqlCek = "SELECT id FROM tbl_kontak_2622500008 WHERE id = ?";
-  $stmtCek = mysqli_prepare($koneksi, $sqlCek);
-  $recordAda = false;
 
-  if ($stmtCek) {
-    mysqli_stmt_bind_param($stmtCek, "i", $idUpdate);
-
-    if (mysqli_stmt_execute($stmtCek)) {
-      $hasilCek = mysqli_stmt_get_result($stmtCek);
-      $recordAda = $hasilCek && mysqli_num_rows($hasilCek) === 1;
-
-      if ($hasilCek) mysqli_free_result($hasilCek);
-    }
-
-    mysqli_stmt_close($stmtCek);
-  }
-} elseif ($aksiForm === "update") {
-  // Memastikan primary key valid benar-benar menunjuk record yang ada.
-  $sqlCek = "SELECT id FROM tbl_kontak_2622500008 WHERE id = ?";
-  $stmtCek = mysqli_prepare($koneksi, $sqlCek);
-  $recordAda = false;
-
-  if ($stmtCek) {
-    mysqli_stmt_bind_param($stmtCek, "i", $idUpdate);
-
-    if (mysqli_stmt_execute($stmtCek)) {
-      $hasilCek = mysqli_stmt_get_result($stmtCek);
-      $recordAda = $hasilCek && mysqli_num_rows($hasilCek) === 1;
-
-      if ($hasilCek) mysqli_free_result($hasilCek);
-    }
-
-    mysqli_stmt_close($stmtCek);
-  }
 } else {
     // Menggabungkan pilihan minat menjadi satu teks.
     $minat = implode(", ", $minatValid);
-
+    $sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
+}
     // Menyiapkan kueri INSERT.
     $sqlInsert = "INSERT INTO tbl_kontak_2622500008 
                 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
@@ -287,7 +250,7 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
          // Mengikat nilai ke parameter kueri.
          mysqli_stmt_bind_param(
             $stmt,
-            "ssisssss",
+            "ssisssssi",
             $nama,
             $email,
             $semesterValid,
@@ -295,9 +258,10 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
             $jenisPesan,
             $minat,
             $prodi,
-            $pesan
+            $pesan,
+            $idUpdate
          );
-         
+    }
         // Menjalankan kueri INSERT.
         if (mysqli_stmt_execute($stmt)) {
             $_SESSION["status_validasi"] = 
