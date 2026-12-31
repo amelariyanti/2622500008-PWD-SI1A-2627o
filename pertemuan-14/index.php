@@ -239,6 +239,8 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
     $minat = implode(", ", $minatValid);
     $sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
 }
+    $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+    
     // Menyiapkan kueri INSERT.
     $sqlInsert = "INSERT INTO tbl_kontak_2622500008 
                 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
