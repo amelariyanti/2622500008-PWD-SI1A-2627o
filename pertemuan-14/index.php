@@ -240,7 +240,23 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
     $sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
 }
     $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
-    
+
+    if ($stmtUpdate) {
+        mysqli_stmt_bind_param(
+            $stmtUpdate,
+            "ssisssssi",
+            $nama,
+            $email,
+            $semesterValid,
+            $tanggal.
+            $jenispesan,
+            $minat,
+            $prodi,
+            $pesan,
+            $idUpdate
+        );
+    }
+
     // Menyiapkan kueri INSERT.
     $sqlInsert = "INSERT INTO tbl_kontak_2622500008 
                 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
@@ -252,7 +268,7 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
          // Mengikat nilai ke parameter kueri.
          mysqli_stmt_bind_param(
             $stmt,
-            "ssisssssi",
+            "ssissss",
             $nama,
             $email,
             $semesterValid,
@@ -261,7 +277,6 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
             $minat,
             $prodi,
             $pesan,
-            $idUpdate
          );
     }
         // Menjalankan kueri INSERT.
@@ -293,7 +308,7 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
             unset($_SESSION["status_validasi"]);
             
     }
-}
+
 
     // Mengarahkan kembali browser ke halaman GET.
     header("Location: index.php#contact");
