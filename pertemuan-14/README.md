@@ -459,3 +459,28 @@ mysqli_stmt_close(). Keberhasilan UPDATE ke database diuji
 setelah seluruh alur pemrosesan dan redirect selesai.
 
 **Status:** Selesai.
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+
+**Hasil pemeriksaan kode:**
+
+- Record tidak ditemukan atau tidak dapat diperiksa: Ditangani
+- Kueri UPDATE gagal disiapkan: Ditangani
+- Eksekusi UPDATE gagal: Ditangani
+- Eksekusi UPDATE berhasil: Ditangani
+- Nilai masukan dipertahankan ketika gagal: Ya
+- Statement ditutup: Ya
+- Kode CREATE P13 tetap dipertahankan: Ya
+
+**Catatan hasil pemeriksaan:**
+
+Record diperiksa sebelum UPDATE. Kueri UPDATE memakai
+WHERE id = ? dengan sembilan parameter bertipe "ssisssssi".
+Kode CREATE tetap berada di cabang else.
+
+**Status:** Selesai
+
+**Catatan kendala:**
+
+Sempat terjadi parse error Unmatched '}', nama tabel salah,
+dan jumlah tipe parameter INSERT kurang. Sudah diperbaiki.

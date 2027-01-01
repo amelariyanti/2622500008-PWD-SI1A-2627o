@@ -206,12 +206,14 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
 
     
     if (count($errors) > 0) {
+        
         // Menyimpan pesan kesalahan dan input lama ke session.
         $_SESSION["form_errors"] = $errors;
         $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
 
 } elseif ($aksiForm === "update") {
+    // Proses UPDATE dikembangkan pada bagian G.
   // Memastikan primary key valid benar-benar menunjuk record yang ada.
   $sqlCek = "SELECT id FROM tbl_kontak_2622500008 WHERE id = ?";
   $stmtCek = mysqli_prepare($koneksi, $sqlCek);
@@ -237,7 +239,7 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
 } else {
     // Menggabungkan pilihan minat menjadi satu teks.
     $minat = implode(", ", $minatValid);
-    $sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
+    $sqlUpdate = "UPDATE tbl_kontak_2622500008 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
 
     $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
 
@@ -248,18 +250,17 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
             $nama,
             $email,
             $semesterValid,
-            $tanggal.
-            $jenispesan,
+            $tanggal,
+            $jenisPesan,
             $minat,
             $prodi,
             $pesan,
             $idUpdate
         );
-    }
 
     if (mysqli_stmt_execute($stmtUpdate)) {
         $_SESSION["status_validasi"] = "perubahan data berhasil disimpan.";
-        unset($_SESSION["from_errors"], $_SESSION["old_input"]);
+        unset($_SESSION["form_errors"], $_SESSION["old_input"]);
     } else {
         $_SESSION["form_errors"] = ["perubahan data gagal disimpan ke database."];
         $_SESSION["old_input"] = $oldInput;
@@ -267,20 +268,30 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
 
     mysqli_stmt_close($stmtUpdate);
     
+    } else {
+    $_SESSION["form_errors"] = ["kueri UPDATE gagal disiapkan."];
+    $_SESSION["old_input"] = $oldInput;
 }
 
-    // Menyiapkan kueri INSERT.
+}
+
+} else {
+    // Proses CREATE tetap dipertahankan.
+    // kode INSERT dari P14 tetap berada di sini.
+
+    $minat = implode(", ", $minatValid);
     $sqlInsert = "INSERT INTO tbl_kontak_2622500008 
                 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
     $stmt = mysqli_prepare($koneksi, $sqlInsert);
+    
 
     if ($stmt) {
          // Mengikat nilai ke parameter kueri.
          mysqli_stmt_bind_param(
             $stmt,
-            "ssissss",
+            "ssisssss",
             $nama,
             $email,
             $semesterValid,
@@ -288,38 +299,31 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
             $jenisPesan,
             $minat,
             $prodi,
-            $pesan,
-         );
-    }
+            $pesan
+            );
+        
         // Menjalankan kueri INSERT.
         if (mysqli_stmt_execute($stmt)) {
-            $_SESSION["status_validasi"] = 
-            "Data kontak berhasil disimpan ke database.";
+            $_SESSION["status_validasi"] = "Data kontak berhasil disimpan ke database.";
 
             unset($_SESSION["form_errors"]);
             unset($_SESSION["old_input"]);
         } else {
-            $_SESSION["form_errors"] = [
-                "Data kontak gagal disimpan ke database."
-                ];
-
-            $_SESSION["old_input"] =
-            $oldInput;
-            unset($_SESSION["status_validasi"]);
+            $_SESSION["form_errors"] = ["Data kontak gagal disimpan ke database."];
+            $_SESSION["old_input"] = $oldInput;
+           
         }
 
         mysqli_stmt_close($stmt); 
 
-        // Pengikatan parameter dan eksekusi statement.
         } else {
             $_SESSION["form_errors"] = [
             "Kueri penyimpanan data gagal disiapkan."
             ];
 
             $_SESSION["old_input"] = $oldInput;
-            unset($_SESSION["status_validasi"]);
-            
-    }
+        }
+}
 
 
     // Mengarahkan kembali browser ke halaman GET.
