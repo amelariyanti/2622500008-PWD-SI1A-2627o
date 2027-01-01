@@ -484,3 +484,20 @@ Kode CREATE tetap berada di cabang else.
 
 Sempat terjadi parse error Unmatched '}', nama tabel salah,
 dan jumlah tipe parameter INSERT kurang. Sudah diperbaiki.
+
+## H.1 Memahami Pola PRG
+- Metode pengiriman formulir: POST
+- Metode setelah redirect: GET
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+- Penyimpanan pesan sementara: Session
+
+**Hasil pemeriksaan aktual:**
+
+- Form edit berhasil menampilkan data.
+- Tombol Simpan Perubahan menjalankan UPDATE.
+- Data berhasil diperbarui dan ditampilkan kembali.
+- Proses redirect setelah UPDATE berjalan.
+
+**Status:** Selesai.
+
