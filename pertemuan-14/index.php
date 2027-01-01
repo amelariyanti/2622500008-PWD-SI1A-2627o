@@ -238,7 +238,7 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
     // Menggabungkan pilihan minat menjadi satu teks.
     $minat = implode(", ", $minatValid);
     $sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
-}
+
     $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
 
     if ($stmtUpdate) {
@@ -256,6 +256,18 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
             $idUpdate
         );
     }
+
+    if (mysqli_stmt_execute($stmtUpdate)) {
+        $_SESSION["status_validasi"] = "perubahan data berhasil disimpan.";
+        unset($_SESSION["from_errors"], $_SESSION["old_input"]);
+    } else {
+        $_SESSION["form_errors"] = ["perubahan data gagal disimpan ke database."];
+        $_SESSION["old_input"] = $oldInput;
+    }
+
+    mysqli_stmt_close($stmtUpdate);
+    
+}
 
     // Menyiapkan kueri INSERT.
     $sqlInsert = "INSERT INTO tbl_kontak_2622500008 

@@ -395,3 +395,67 @@ Kueri SELECT sudah memakai parameter ? dan $idUpdate diikat dengan tipe i.
 **Catatan kendala:**
 
 Tidak ada.
+
+## G.2 Penyusunan Kueri UPDATE
+
+- Nama tabel: `tbl_kontak_2622500008`
+- Variabel kueri: `$sqlUpdate`
+- Jumlah atribut yang diperbarui: 8
+- Kondisi record: `WHERE id = ?`
+- Penggabungan pilihan minat: `implode(", ", $minatValid)`
+
+**Hasil pemeriksaan aktual:**
+
+Kueri UPDATE memperbarui delapan atribut pada satu tabel dengan kondisi WHERE id = ?.
+
+**Status:** Selesai.
+
+## G.3 Persiapan Kueri UPDATE
+
+- Fungsi: `mysqli_prepare()`
+- Koneksi: `$koneksi`
+- Kueri: `$sqlUpdate`
+- Variabel statement: `$stmtUpdate`
+
+**Hasil pemeriksaan aktual:**
+
+mysqli_prepare() memakai $koneksi dan $sqlUpdate, hasilnya disimpan di $stmtUpdate.
+
+**Status:** Selesai.
+
+**Catatan kendala:**
+
+Tidak ada.
+
+## G.4 Pengikatan Parameter UPDATE
+- Fungsi: `mysqli_stmt_bind_param()`
+- Statement: `$stmtUpdate`
+- String tipe: `ssisssssi`
+- Jumlah parameter: 9
+- Primary key: `$idUpdate`
+
+**Hasil pemeriksaan aktual:**
+
+Jumlah placeholder (?) pada $sqlUpdate adalah 9, sama dengan jumlah variabel yang diikat. Urutan variabel pada mysqli_stmt_bind_param() sudah sesuai dengan urutan placeholder, dengan $idUpdate di posisi terakhir. String tipe `ssisssssi` terdiri dari 9 karakter dan sudah sesuai dengan tipe data tiap variabel.
+
+**Status:** Selesai.
+
+## G.5 Eksekusi Kueri UPDATE
+- Fungsi eksekusi: `mysqli_stmt_execute()`
+- Statement: `$stmtUpdate`
+- Pesan keberhasilan: `$_SESSION["status_validasi"]`
+- Pesan kegagalan: `$_SESSION["form_errors"]`
+- Pemertahanan nilai masukan: `$_SESSION["old_input"]`
+- Penutupan statement: `mysqli_stmt_close()`
+**Hasil pemeriksaan aktual:**
+
+mysqli_stmt_execute() dipanggil setelah parameter diikat
+dengan mysqli_stmt_bind_param() pada $stmtUpdate. Jika berhasil,
+pesan disimpan di $_SESSION["status_validasi"], lalu
+form_errors dan old_input dihapus. Jika gagal, pesan disimpan
+di $_SESSION["form_errors"] dan nilai masukan dipertahankan
+di $_SESSION["old_input"]. Statement ditutup dengan
+mysqli_stmt_close(). Keberhasilan UPDATE ke database diuji
+setelah seluruh alur pemrosesan dan redirect selesai.
+
+**Status:** Selesai.
