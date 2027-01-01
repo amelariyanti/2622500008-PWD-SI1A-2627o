@@ -325,9 +325,14 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
         }
 }
 
+// P14: PRG; pertahankan konteks edit jika proses update gagal.
+$updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
 
-    // Mengarahkan kembali browser ke halaman GET.
-    header("Location: index.php#contact");
+$tujuan = $updateGagal
+    ? "index.php?id=" . $idUpdate . "#contact"
+    : "index.php#contact";
+    
+    header("Location: " . $tujuan);
     exit;
 }
 
