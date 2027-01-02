@@ -519,3 +519,17 @@ dan jumlah tipe parameter INSERT kurang. Sudah diperbaiki.
 
 **Catatan kendala:**
 Tidak ada.
+
+## H.3 Pemertahanan konteks Edit
+
+**Hasil pemeriksaan kode:**
+
+- Kondisi Kegagalan UPDATE:  sesuai.
+- Primary key disertakan pada tujuan redirect ketika gagal: ya.
+- Tujuan redirect ketika gagal: `index.php?id={id}#contact`
+- Tujuan redirect ketika berhasil: `index.php#contact`
+
+**Catatan hasil pemeriksaan:**
+UPDATE gagal diarahkan kembali ke halaman edit dengan ID yang sama. UPDATE berhasil diarahkan ke halaman utama.
+
+**status**: Selesai.
