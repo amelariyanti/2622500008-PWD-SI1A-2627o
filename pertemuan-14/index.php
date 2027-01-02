@@ -553,8 +553,11 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         <li><?= bersihkan($error); ?></li>
                     <?php endforeach; ?>
                 </ul>
+            <?php elseif ($statusValidasi !== ""): ?>
+            <p class="form-feedback-success">
+                <?= bersihkan($statusValidasi); ?>
+            </p>
             <?php endif; ?>
-            
 
            <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
                 <?= !$modeEdit ? 'data-validation="contact"' : '' ?> 
