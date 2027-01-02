@@ -561,3 +561,20 @@ UPDATE gagal diarahkan kembali ke halaman edit dengan ID yang sama. UPDATE berha
 
 **Catatan kendala:**
 Tidak ada.
+
+I.1 Penyimpanan Nilai Masukan ke Session
+
+Hasil pemeriksaan kode:
+
+- Validasi gagal: Tersedia.
+- Record tidak ditemukan: Tersedia.
+- Kueri UPDATE gagal disiapkan: Tersedia.
+- Eksekusi UPDATE gagal: Tersedia.
+
+Catatan hasil pemeriksaan:
+
+Nilai masukan "$oldInput" disimpan ke dalam session ketika terjadi kegagalan validasi maupun proses UPDATE.
+
+Status pemeriksaan: Sesuai.
+
+Catatan kendala: Tidak ada.

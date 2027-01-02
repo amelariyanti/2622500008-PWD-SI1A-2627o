@@ -340,12 +340,16 @@ $tujuan = $updateGagal
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? '';
 $oldInput = $_SESSION["old_input"] ?? [];
+// P14
+$hasilOutput = $_SESSION["hasil_output"] ?? '';
+$blokirForm = $_SESSION["blokir_form"] ?? false;
 
 // Menghapus data sementara agar hanya ditampilkan satu kali.
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
-
+// P14
+unset($_SESSION["blokir_form"]);
 
 // P13: menentukan mode formulir dan status record.
 $modeEdit = isset($_GET["id"]);
